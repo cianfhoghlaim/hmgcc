@@ -1,0 +1,20 @@
+# =============================================================================
+# KOMODO — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  komodo-core:
+    ports: !override
+      - "127.0.0.1:${KOMODO_PORT:-9120}:9120"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - komodo-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

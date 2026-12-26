@@ -1,0 +1,145 @@
+# =============================================================================
+# HMGCC-POC — HMGCC Co-Creation Condensed PoC Workbench
+# =============================================================================
+# Packages the offline Physics-Guided Beer-Lambert X-Ray Anomaly Verifier & UKIC `ic-ui-kit` Marimo Analyst Workbench (`:2718`), local Tier-3 quantized Gemma 4 / Unsloth (`:8888`), and the Bailo v2 / Gaffer / Stroom `OFFICIAL` telemetry spooler (`:8090`).
+# =============================================================================
+
+name: hmgcc-poc
+
+services:
+  hmgcc-poc-workbench:
+    image: ${HMGCC_POC_IMAGE:-ghcr.io/hmgcc-platform/hmgcc-poc-workbench:0.2.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-poc}-hmgcc-poc-workbench
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    ports:
+      - "127.0.0.1:${HMGCC_POC_PORT:-2728}:2718"
+    environment:
+      CLEARANCE_SCOPE: ${CLEARANCE_SCOPE:-INTERNAL}
+      HMGCC_AIRGAP_MODE: ${HMGCC_AIRGAP_MODE:-enclave}
+      HMGCC_ZERO_CLOUD_EGRESS: ${HMGCC_ZERO_CLOUD_EGRESS:-true}
+      HMGCC_DELIVERABLE_ONLY: ${HMGCC_DELIVERABLE_ONLY:-true}
+      UNSLOTH_BASE_URL: ${UNSLOTH_BASE_URL:-http://hmgcc-gemma-unsloth:8888/v1}
+      UNSLOTH_MODEL_ID: ${UNSLOTH_MODEL_ID:-unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL}
+      UNSLOTH_LIGHT_MODEL_ID: ${UNSLOTH_LIGHT_MODEL_ID:-unsloth/gemma-4-E4B-it-GGUF:UD-Q4_K_XL}
+      BAILO_API_URL: ${BAILO_API_URL:-http://hmgcc-telemetry-sink:8090/bailo/api/v2}
+      GAFFER_REST_URL: ${GAFFER_REST_URL:-http://hmgcc-telemetry-sink:8090/gaffer/rest/v2}
+      STROOM_AUDIT_SINK_URL: ${STROOM_AUDIT_SINK_URL:-http://hmgcc-telemetry-sink:8090/stroom/datafeed}
+      STROOM_CLASSIFICATION: ${STROOM_CLASSIFICATION:-OFFICIAL}
+      HMGCC_ARTIFACTS_DIR: "/var/lib/hmgcc-poc/artifacts"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - hmgcc-poc-artifacts:/var/lib/hmgcc-poc/artifacts
+    depends_on:
+      hmgcc-telemetry-sink:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:2718/ >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+    networks:
+      - hmgcc-poc-net
+
+  hmgcc-gemma-unsloth:
+    image: ${HMGCC_UNSLOTH_IMAGE:-ghcr.io/unslothai/unsloth-studio:2026.12.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-poc}-hmgcc-gemma-unsloth
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${HMGCC_UNSLOTH_PORT:-18888}:8888"
+    environment:
+      UNSLOTH_HOST: "0.0.0.0"
+      UNSLOTH_PORT: "8888"
+      UNSLOTH_MODEL_ID: ${UNSLOTH_MODEL_ID:-unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL}
+      UNSLOTH_LIGHT_MODEL_ID: ${UNSLOTH_LIGHT_MODEL_ID:-unsloth/gemma-4-E4B-it-GGUF:UD-Q4_K_XL}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - hmgcc-unsloth-cache:/var/lib/unsloth
+      - ${STEDDING_GGUF_DIR:-../../../stedding/huggingface/gguf}:/models/gguf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8888/v1/models >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 12G
+        reservations:
+          memory: 4G
+    networks:
+      - hmgcc-poc-net
+
+  hmgcc-telemetry-sink:
+    image: ${HMGCC_TELEMETRY_SINK_IMAGE:-ghcr.io/hmgcc-platform/hmgcc-oss-telemetry-sink:0.2.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-poc}-hmgcc-telemetry-sink
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    ports:
+      - "127.0.0.1:${HMGCC_TELEMETRY_PORT:-18090}:8090"
+    environment:
+      TELEMETRY_BIND_HOST: "0.0.0.0"
+      TELEMETRY_BIND_PORT: "8090"
+      TELEMETRY_SPOOL_DIR: "/var/lib/hmgcc-telemetry"
+      STROOM_CLASSIFICATION: ${STROOM_CLASSIFICATION:-OFFICIAL}
+      BAILO_UPSTREAM_URL: ${BAILO_UPSTREAM_URL:-}
+      GAFFER_UPSTREAM_URL: ${GAFFER_UPSTREAM_URL:-}
+      STROOM_UPSTREAM_URL: ${STROOM_UPSTREAM_URL:-}
+    volumes:
+      - hmgcc-telemetry-spool:/var/lib/hmgcc-telemetry
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8090/healthz >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - hmgcc-poc-net
+
+volumes:
+  hmgcc-poc-artifacts:
+    driver: local
+  hmgcc-unsloth-cache:
+    driver: local
+  hmgcc-telemetry-spool:
+    driver: local
+
+networks:
+  hmgcc-poc-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-hmgcc-poc}_net

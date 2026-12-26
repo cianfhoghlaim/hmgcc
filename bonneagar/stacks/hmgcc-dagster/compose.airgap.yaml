@@ -1,0 +1,36 @@
+# =============================================================================
+# HMGCC-DAGSTER — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  hmgcc-dagster-webserver:
+    ports: !override
+      - "127.0.0.1:${HMGCC_DAGSTER_PORT:-3010}:3010"
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  hmgcc-dagster-daemon:
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  hmgcc-dagster-code:
+    ports: !reset []
+    environment:
+      CLEARANCE_SCOPE: "RESTRICTED"
+      USE_LOCAL_SCRAPES: "true"
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  hmgcc-dagster-postgres:
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  hmgcc-dagster-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-hmgcc-dagster}_airgap_net

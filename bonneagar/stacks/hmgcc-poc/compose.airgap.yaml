@@ -1,0 +1,38 @@
+# =============================================================================
+# HMGCC-POC — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  hmgcc-poc-workbench:
+    ports: !override
+      - "127.0.0.1:${HMGCC_POC_PORT:-2728}:2718"
+    environment:
+      CLEARANCE_SCOPE: "RESTRICTED"
+      HMGCC_AIRGAP_MODE: "strict_airgap"
+      HMGCC_REQUIRE_WIRED_INTERFACE: "true"
+      HMGCC_DISABLE_WIFI_BLE: "true"
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  hmgcc-gemma-unsloth:
+    ports: !reset []
+    environment:
+      UNSLOTH_MODEL_ID: "unsloth/gemma-4-E4B-it-GGUF:UD-Q4_K_XL"
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  hmgcc-telemetry-sink:
+    ports: !reset []
+    environment:
+      BAILO_UPSTREAM_URL: ""
+      GAFFER_UPSTREAM_URL: ""
+      STROOM_UPSTREAM_URL: ""
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  hmgcc-poc-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-hmgcc-poc}_airgap_net

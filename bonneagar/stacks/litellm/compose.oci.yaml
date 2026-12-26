@@ -1,0 +1,20 @@
+# =============================================================================
+# LITELLM — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  litellm:
+    ports: !override
+      - "127.0.0.1:${LITELLM_PORT:-4000}:4000"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - litellm-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

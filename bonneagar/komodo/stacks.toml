@@ -1,0 +1,168 @@
+# =============================================================================
+# HMGCC Sovereign Enclave — Declarative Komodo v2.1+ Stack Catalog
+# =============================================================================
+# Reconciled by Komodo Core (:9120) over Outbound PKI Periphery connections.
+# Covers all 18 6-file GOLD_STANDARD stacks under `bonneagar/stacks/*`.
+# =============================================================================
+
+[[stack]]
+name = "hmgcc-poc"
+description = "HMGCC Co-Creation Condensed PoC Workbench + Local Unsloth Gemma 4 + OSS Telemetry Sink"
+tags = ["tier:hmgcc-app", "airgap:capable", "classification:official"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/hmgcc-poc"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "hmgcc-web"
+description = "Production UKIC ic-ui-kit Analyst Console + Hono/oRPC/AG-UI 1.0 SSE API Server"
+tags = ["tier:hmgcc-app", "airgap:capable", "classification:official"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/hmgcc-web"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "hmgcc-dagster"
+description = "5-Stage Dagster 1.13+ Asset Orchestrator (DLT -> BAML/Physics -> CocoIndex -> Lakehouse -> Checks)"
+tags = ["tier:hmgcc-app", "airgap:capable"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/hmgcc-dagster"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "bailo"
+description = "GCHQ Bailo v2 Model Card & Data Card Compliance Registry"
+tags = ["tier:gchq-oss", "airgap:capable"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/bailo"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "gaffer"
+description = "GCHQ Gaffer v2.3.2 Hardware PCB Topology & Supply-Chain Property Graph"
+tags = ["tier:gchq-oss", "airgap:capable"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/gaffer"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "stroom"
+description = "GCHQ Stroom v7.9.0 OFFICIAL Audit & event-logging:v4.2 SIEM"
+tags = ["tier:gchq-oss", "airgap:capable", "classification:official"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/stroom"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "cyberchef"
+description = "GCHQ CyberChef 10.19.4 Offline Payload & Hardware Descriptor Inspection Workstation"
+tags = ["tier:gchq-oss", "airgap:capable"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/cyberchef"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "lakehouse"
+description = "Sovereign Lakehouse (Garage S3 v2.4.1 + Postgres 16 pgvector/DuckLake + Lakekeeper + LanceDB + FalkorDB)"
+tags = ["tier:lakehouse", "airgap:capable"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/lakehouse"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "unsloth-serve"
+description = "Local Quantized Gemma 4 (26B-A4B & E4B UD-Q4_K_XL) Zero-Egress GGUF Server (:8888)"
+tags = ["tier:ai", "airgap:capable"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/unsloth-serve"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "docling-serve"
+description = "Docling v0.4.0 Offline Multimodal PDF & Hardware Schematic OCR Server (:5001)"
+tags = ["tier:ai", "airgap:capable"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/docling-serve"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "litellm"
+description = "LiteLLM v1.109.1 3-Tier Sovereign Model Router (:4000)"
+tags = ["tier:ai"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/litellm"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "crawl4ai"
+description = "Self-Hosted Crawl4AI 0.9.6 OSINT Allowlist Crawler & Native MCP Server (:11235)"
+tags = ["tier:ai"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/crawl4ai"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "langfuse"
+description = "Langfuse v4.7.0 OpenTelemetry Agent & BAML Trace Observability (:3001)"
+tags = ["tier:observability"]
+[stack.config]
+server_id = "hmgcc-enclave"
+run_directory = "bonneagar/stacks/langfuse"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "infisical"
+description = "Infisical v0.167.8 Sovereign Secrets Vault (:8081)"
+tags = ["tier:control-plane"]
+[stack.config]
+server_id = "hmgcc-control"
+run_directory = "bonneagar/stacks/infisical"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "komodo"
+description = "Komodo Core v2.1.2 Outbound PKI Periphery GitOps Orchestrator (:9120)"
+tags = ["tier:control-plane"]
+[stack.config]
+server_id = "hmgcc-control"
+run_directory = "bonneagar/stacks/komodo"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "pangolin"
+description = "Fossorial Pangolin EE 1.28.3 + Gerbil WireGuard + Traefik + Pocket ID OIDC"
+tags = ["tier:control-plane"]
+[stack.config]
+server_id = "hmgcc-control"
+run_directory = "bonneagar/stacks/pangolin"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "paseo"
+description = "Self-Hosted Paseo v0.21.6 Antigravity ACP Multi-Agent Worktree Orchestrator (:6767)"
+tags = ["tier:agent-workbench"]
+[stack.config]
+server_id = "hmgcc-control"
+run_directory = "bonneagar/stacks/paseo"
+file_paths = ["compose.yaml", "sidecar.yaml"]
+
+[[stack]]
+name = "adk-web"
+description = "Google DeepMind ADK Web Studio v2.16.0 (:8020)"
+tags = ["tier:agent-workbench"]
+[stack.config]
+server_id = "hmgcc-control"
+run_directory = "bonneagar/stacks/adk-web"
+file_paths = ["compose.yaml", "sidecar.yaml"]

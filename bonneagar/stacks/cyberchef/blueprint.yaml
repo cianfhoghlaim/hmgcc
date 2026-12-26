@@ -1,0 +1,41 @@
+# =============================================================================
+# CYBERCHEF — Pangolin EE Declarative Private-Resource Blueprint
+# =============================================================================
+# Uses flat site niceId placeholders only (nested variable expansion is forbidden).
+
+private-resources:
+  cyberchef:
+    name: "GCHQ CyberChef Offline Payload Inspection Workstation (oci-enclave)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "cyberchef"
+    destination-port: 8080
+    full-domain: "cyberchef.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  cyberchef-local:
+    name: "GCHQ CyberChef Offline Payload Inspection Workstation (workstation)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_SITE_NICE_ID:-your-site-nice-id}"
+    destination: "host.docker.internal"
+    destination-port: 8440
+    full-domain: "cyberchef-local.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []

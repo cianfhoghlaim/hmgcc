@@ -1,0 +1,20 @@
+# =============================================================================
+# INFISICAL — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  infisical:
+    ports: !override
+      - "127.0.0.1:${INFISICAL_PORT:-8081}:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - infisical-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

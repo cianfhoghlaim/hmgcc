@@ -1,0 +1,150 @@
+# =============================================================================
+# HMGCC Sovereign Enclave — Master Pangolin EE Private-Resources Blueprint
+# =============================================================================
+# Uses flat `${PANGOLIN_OCI_SITE_NICE_ID:-...}` and `${PANGOLIN_SITE_NICE_ID:-...}`
+# placeholders only (nested variable default expansion syntax is forbidden).
+
+private-resources:
+  hmgcc-poc:
+    name: "HMGCC Co-Creation PoC Workbench"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "hmgcc-poc-workbench"
+    destination-port: 2718
+    full-domain: "poc.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  hmgcc-web:
+    name: "HMGCC UKIC Analyst Console"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "hmgcc-console"
+    destination-port: 3000
+    full-domain: "console.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  hmgcc-dagster:
+    name: "HMGCC 5-Stage Dagster Orchestrator"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "hmgcc-dagster-webserver"
+    destination-port: 3010
+    full-domain: "dagster.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  bailo:
+    name: "GCHQ Bailo v2 Model & Dataset Registry"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "bailo"
+    destination-port: 8080
+    full-domain: "bailo.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  gaffer:
+    name: "GCHQ Gaffer Hardware Topology Graph"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "gaffer"
+    destination-port: 8080
+    full-domain: "gaffer.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  stroom:
+    name: "GCHQ Stroom OFFICIAL Audit SIEM"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "stroom"
+    destination-port: 8080
+    full-domain: "stroom.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  cyberchef:
+    name: "GCHQ CyberChef Offline Payload Workstation"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "cyberchef"
+    destination-port: 8080
+    full-domain: "cyberchef.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  komodo:
+    name: "Komodo v2 Outbound PKI GitOps Core"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "komodo-core"
+    destination-port: 9120
+    full-domain: "komodo.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []

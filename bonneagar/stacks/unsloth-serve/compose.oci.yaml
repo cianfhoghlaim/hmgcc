@@ -1,0 +1,20 @@
+# =============================================================================
+# UNSLOTH-SERVE — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  unsloth-serve:
+    ports: !override
+      - "127.0.0.1:${UNSLOTH_PORT:-8888}:8888"
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 2G
+    networks:
+      - unsloth-serve-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

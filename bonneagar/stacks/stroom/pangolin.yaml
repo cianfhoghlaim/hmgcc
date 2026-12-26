@@ -1,0 +1,13 @@
+# =============================================================================
+# STROOM — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  stroom:
+    labels:
+      - "pangolin.private-resources.stroom.name=GCHQ Stroom OFFICIAL Audit & event-logging SIEM"
+      - "pangolin.private-resources.stroom.mode=http"
+      - "pangolin.private-resources.stroom.full-domain=stroom.hmgcc.internal"
+      - "pangolin.private-resources.stroom.destination-port=8080"
+      - "pangolin.private-resources.stroom.protocol=http"
+      - "pangolin.private-resources.stroom.roles[0]=Member"

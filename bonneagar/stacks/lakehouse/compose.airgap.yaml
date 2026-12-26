@@ -1,0 +1,42 @@
+# =============================================================================
+# LAKEHOUSE — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  lakehouse-garage:
+    ports: !reset []
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  lakehouse-postgres:
+    ports: !reset []
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  lakehouse-lakekeeper:
+    ports: !override
+      - "127.0.0.1:${LAKEKEEPER_PORT:-8181}:8181"
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  lakehouse-lancedb:
+    ports: !reset []
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  lakehouse-falkordb:
+    ports: !reset []
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  lakehouse-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-lakehouse}_airgap_net

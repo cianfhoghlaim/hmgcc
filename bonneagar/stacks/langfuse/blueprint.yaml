@@ -1,0 +1,41 @@
+# =============================================================================
+# LANGFUSE — Pangolin EE Declarative Private-Resource Blueprint
+# =============================================================================
+# Uses flat site niceId placeholders only (nested variable expansion is forbidden).
+
+private-resources:
+  langfuse:
+    name: "Langfuse v4 OpenTelemetry Agent & BAML Observability (oci-enclave)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "langfuse-web"
+    destination-port: 3000
+    full-domain: "langfuse.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  langfuse-local:
+    name: "Langfuse v4 OpenTelemetry Agent & BAML Observability (workstation)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_SITE_NICE_ID:-your-site-nice-id}"
+    destination: "host.docker.internal"
+    destination-port: 3001
+    full-domain: "langfuse-local.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []

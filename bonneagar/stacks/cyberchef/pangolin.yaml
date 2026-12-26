@@ -1,0 +1,13 @@
+# =============================================================================
+# CYBERCHEF — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  cyberchef:
+    labels:
+      - "pangolin.private-resources.cyberchef.name=GCHQ CyberChef Offline Payload Inspection Workstation"
+      - "pangolin.private-resources.cyberchef.mode=http"
+      - "pangolin.private-resources.cyberchef.full-domain=cyberchef.hmgcc.internal"
+      - "pangolin.private-resources.cyberchef.destination-port=8080"
+      - "pangolin.private-resources.cyberchef.protocol=http"
+      - "pangolin.private-resources.cyberchef.roles[0]=Member"

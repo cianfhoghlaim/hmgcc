@@ -1,0 +1,20 @@
+# =============================================================================
+# BAILO — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  bailo:
+    ports: !override
+      - "127.0.0.1:${BAILO_PORT:-8080}:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - bailo-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

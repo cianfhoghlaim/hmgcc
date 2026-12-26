@@ -1,0 +1,23 @@
+# =============================================================================
+# STROOM — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  stroom:
+    ports: !override
+      - "127.0.0.1:${STROOM_PORT:-8084}:8080"
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  stroom-db:
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  stroom-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-stroom}_airgap_net

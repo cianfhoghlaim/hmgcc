@@ -1,0 +1,13 @@
+# =============================================================================
+# GAFFER — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  gaffer:
+    labels:
+      - "pangolin.private-resources.gaffer.name=GCHQ Gaffer Hardware & Supply-Chain Property Graph"
+      - "pangolin.private-resources.gaffer.mode=http"
+      - "pangolin.private-resources.gaffer.full-domain=gaffer.hmgcc.internal"
+      - "pangolin.private-resources.gaffer.destination-port=8080"
+      - "pangolin.private-resources.gaffer.protocol=http"
+      - "pangolin.private-resources.gaffer.roles[0]=Member"

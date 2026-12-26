@@ -1,0 +1,55 @@
+# =============================================================================
+# PASEO — Paseo Antigravity ACP Multi-Agent Worktree Orchestrator
+# =============================================================================
+# Self-hosted Paseo (`v0.21.6`, `:6767`) driving Google Antigravity CLI (`agy acp`) with isolated Git worktrees for Mode-A developer agent fleets.
+# =============================================================================
+
+name: paseo
+
+services:
+  paseo:
+    image: ${PASEO_IMAGE:-ghcr.io/getpaseo/paseo:v0.21.6}
+    container_name: ${COMPOSE_PROJECT_NAME:-paseo}
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${PASEO_PORT:-6767}:6767"
+    environment:
+      PASEO_HOST: "0.0.0.0"
+      PASEO_PORT: "6767"
+      PASEO_DEFAULT_AGENT: "antigravity"
+      PASEO_ACP_COMMAND: "agy"
+      PASEO_ACP_ARGS: "acp"
+      UNSLOTH_API_BASE: ${UNSLOTH_API_BASE:-http://host.docker.internal:8888/v1}
+    volumes:
+      - paseo-home:/home/paseo
+      - paseo-workspace:/workspace
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:6767/ >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - paseo-net
+
+volumes:
+  paseo-home:
+    driver: local
+  paseo-workspace:
+    driver: local
+
+networks:
+  paseo-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-paseo}_net

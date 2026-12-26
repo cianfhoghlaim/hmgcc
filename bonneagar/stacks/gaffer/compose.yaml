@@ -1,0 +1,51 @@
+# =============================================================================
+# GAFFER — GCHQ Gaffer Hardware & Supply-Chain Property Graph
+# =============================================================================
+# GCHQ Gaffer (`Apache-2.0`) `/rest/v2/*` graph store persisting `Entity` and `Edge` elements for smartphone PCB component adjacency, OEM BOM lots, and covert implant taps.
+# =============================================================================
+
+name: gaffer
+
+services:
+  gaffer:
+    image: ${GAFFER_IMAGE:-ghcr.io/gchq/gaffer-rest:2.3.2}
+    container_name: ${COMPOSE_PROJECT_NAME:-gaffer}
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${GAFFER_PORT:-8082}:8080"
+    environment:
+      GAFFER_STORE_TYPE: ${GAFFER_STORE_TYPE:-map}
+      GAFFER_REST_HOST: "0.0.0.0"
+      GAFFER_REST_PORT: "8080"
+      GAFFER_GRAPH_ID: ${GAFFER_GRAPH_ID:-hmgcc_hardware_topology}
+      JAVA_OPTS: ${JAVA_OPTS:--Xmx2g -XX:+UseContainerSupport}
+    volumes:
+      - gaffer-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/rest/v2/status >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+        reservations:
+          memory: 768M
+    networks:
+      - gaffer-net
+
+volumes:
+  gaffer-data:
+    driver: local
+
+networks:
+  gaffer-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-gaffer}_net

@@ -1,0 +1,21 @@
+{
+  "name": "@hmgcc/bonneagar-iac",
+  "version": "1.0.0",
+  "module": "./cli.ts",
+  "type": "module",
+  "private": true,
+  "description": "Standalone HMGCC Sovereign Enclave IaC — 4-tier self-hosted Pulumi state + typed Komodo v2, Pangolin EE 1.28.3, and Infisical v0.167.8 clients.",
+  "scripts": {
+    "health": "bun run cli.ts health",
+    "plan": "bun run cli.ts plan",
+    "gitops:verify": "bun run cli.ts gitops:verify",
+    "pulumi:status": "bun run cli.ts pulumi:status"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  }
+}

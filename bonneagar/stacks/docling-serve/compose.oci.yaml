@@ -1,0 +1,20 @@
+# =============================================================================
+# DOCLING-SERVE — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  docling-serve:
+    ports: !override
+      - "127.0.0.1:${DOCLING_PORT:-5001}:5001"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - docling-serve-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

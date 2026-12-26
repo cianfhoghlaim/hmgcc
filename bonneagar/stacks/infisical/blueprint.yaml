@@ -1,0 +1,41 @@
+# =============================================================================
+# INFISICAL — Pangolin EE Declarative Private-Resource Blueprint
+# =============================================================================
+# Uses flat site niceId placeholders only (nested variable expansion is forbidden).
+
+private-resources:
+  infisical:
+    name: "Infisical Sovereign Secrets Vault (oci-enclave)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "infisical"
+    destination-port: 8080
+    full-domain: "infisical.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  infisical-local:
+    name: "Infisical Sovereign Secrets Vault (workstation)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_SITE_NICE_ID:-your-site-nice-id}"
+    destination: "host.docker.internal"
+    destination-port: 8081
+    full-domain: "infisical-local.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []

@@ -1,0 +1,46 @@
+# Códeolas catalog — Core AI, Data Lakehouse, Agent & Web Software Stack.
+
+# --- Data & orchestration ---------------------------------------------------
+- {id: github.dagster-io.dagster, kind: github_repo, domain: software_stack, title: Dagster, locator: dagster-io/dagster, clone: true, tags: [orchestration]}
+- {id: github.dlt-hub.dlt, kind: github_repo, domain: software_stack, title: dlt, locator: dlt-hub/dlt, clone: true, tags: [ingestion]}
+- {id: docs.dlthub.llms, kind: docs_site, domain: software_stack, title: dlt docs llms.txt, locator: "https://dlthub.com/docs/llms.txt", tags: [ingestion]}
+- {id: github.duckdb.duckdb, kind: github_repo, domain: software_stack, title: DuckDB, locator: duckdb/duckdb, tags: [sql]}
+- {id: github.duckdb.ducklake, kind: github_repo, domain: software_stack, title: DuckLake, locator: duckdb/ducklake, tags: [lakehouse]}
+- {id: docs.motherduck.release-notes, kind: docs_site, domain: software_stack, title: MotherDuck release notes, locator: "https://motherduck.com/docs/about-motherduck/release-notes/", tags: [sql, cloud]}
+- {id: github.cocoindex-io.cocoindex, kind: github_repo, domain: software_stack, title: CocoIndex, locator: cocoindex-io/cocoindex, clone: true, tags: [indexing]}
+- {id: docs.cocoindex.llms-full, kind: docs_site, domain: software_stack, title: CocoIndex llms-full.txt, locator: "https://cocoindex.io/llms-full.txt", tags: [indexing]}
+- {id: github.lancedb.lancedb, kind: github_repo, domain: software_stack, title: LanceDB, locator: lancedb/lancedb, tags: [vector]}
+- {id: github.boundaryml.baml, kind: github_repo, domain: software_stack, title: BAML, locator: BoundaryML/baml, clone: true, tags: [extraction]}
+- {id: github.marimo-team.marimo, kind: github_repo, domain: software_stack, title: marimo, locator: marimo-team/marimo, tags: [notebooks]}
+
+# --- Memory & graphs --------------------------------------------------------
+- {id: github.topoteretes.cognee, kind: github_repo, domain: software_stack, title: Cognee, locator: topoteretes/cognee, tags: [memory]}
+- {id: github.getzep.graphiti, kind: github_repo, domain: software_stack, title: Graphiti, locator: getzep/graphiti, tags: [memory, graph]}
+- {id: github.falkordb.falkordb, kind: github_repo, domain: software_stack, title: FalkorDB, locator: FalkorDB/FalkorDB, tags: [graph]}
+
+# --- Agents, Local VLM & Physics X-Ray Simulation ---------------------------
+- {id: github.google.adk-python, kind: github_repo, domain: software_stack, title: Google ADK (Python), locator: google/adk-python, tags: [agents]}
+- {id: github.googleapis.python-genai, kind: github_repo, domain: software_stack, title: google-genai (Python), locator: googleapis/python-genai, tags: [agents, gemini]}
+- {id: docs.antigravity.llms, kind: docs_site, domain: software_stack, title: Google Antigravity llms.txt, locator: "https://antigravity.google/llms.txt", tags: [agents, antigravity, google-ai]}
+- {id: docs.gemma.docs, kind: docs_site, domain: software_stack, title: Google Gemma 4 developer docs, locator: "https://ai.google.dev/gemma/docs", tags: [agents, gemma, local-llm, google-ai]}
+- {id: github.berriai.litellm, kind: github_repo, domain: software_stack, title: LiteLLM, locator: BerriAI/litellm, tags: [llm-gateway]}
+- {id: github.langfuse.langfuse, kind: github_repo, domain: software_stack, title: Langfuse, locator: langfuse/langfuse, tags: [observability]}
+- {id: github.unslothai.unsloth, kind: github_repo, domain: software_stack, title: Unsloth, locator: unslothai/unsloth, tags: [training, gemma4]}
+- {id: docs.unsloth.llms, kind: docs_site, domain: software_stack, title: Unsloth Docs llms.txt, locator: "https://docs.unsloth.ai/llms.txt", tags: [training, gemma4, unsloth]}
+- {id: github.unclecode.crawl4ai, kind: github_repo, domain: software_stack, title: Crawl4AI, locator: unclecode/crawl4ai, tags: [scraping]}
+- {id: github.fpvidal.gvirtualxray, kind: github_repo, domain: software_stack, title: gVirtualXRay (gVXR Beer-Lambert GPU X-Ray Simulator), locator: fpvidal/gVirtualXRay, licence: BSD-3-Clause, tags: [xray, physics, simulation, bsd-3]}
+
+# --- Web & Property-Based UI Testing ----------------------------------------
+- {id: github.copilotkit.copilotkit, kind: github_repo, domain: software_stack, title: CopilotKit, locator: CopilotKit/CopilotKit, tags: [web, agents]}
+- {id: github.ag-ui-protocol.ag-ui, kind: github_repo, domain: software_stack, title: AG-UI, locator: ag-ui-protocol/ag-ui, tags: [web, agents]}
+- {id: github.honojs.hono, kind: github_repo, domain: software_stack, title: Hono, locator: honojs/hono, tags: [web]}
+- {id: github.tanstack.router, kind: github_repo, domain: software_stack, title: TanStack Router / Start, locator: TanStack/router, tags: [web]}
+- {id: github.antithesishq.bombadil, kind: github_repo, domain: software_stack, title: Antithesis Bombadil (LTL Property-Based UI Testing), locator: antithesishq/bombadil, tags: [web, testing, ltl]}
+
+# --- Infrastructure & Tooling -----------------------------------------------
+- {id: github.fosrl.pangolin, kind: github_repo, domain: software_stack, title: Pangolin, locator: fosrl/pangolin, tags: [infra]}
+- {id: github.infisical.infisical, kind: github_repo, domain: software_stack, title: Infisical, locator: Infisical/infisical, tags: [infra, secrets]}
+- {id: github.bpbradley.locket, kind: github_repo, domain: software_stack, title: Locket, locator: bpbradley/locket, tags: [infra, secrets]}
+- {id: github.fission-ai.openspec, kind: github_repo, domain: software_stack, title: OpenSpec, locator: Fission-AI/OpenSpec, tags: [tooling]}
+- {id: github.jdx.mise, kind: github_repo, domain: software_stack, title: mise, locator: jdx/mise, tags: [tooling]}
+- {id: github.astral-sh.uv, kind: github_repo, domain: software_stack, title: uv, locator: astral-sh/uv, tags: [tooling]}

@@ -1,0 +1,41 @@
+# =============================================================================
+# LITELLM — Pangolin EE Declarative Private-Resource Blueprint
+# =============================================================================
+# Uses flat site niceId placeholders only (nested variable expansion is forbidden).
+
+private-resources:
+  litellm:
+    name: "LiteLLM Sovereign 3-Tier Model Router (oci-enclave)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "litellm"
+    destination-port: 4000
+    full-domain: "litellm.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  litellm-local:
+    name: "LiteLLM Sovereign 3-Tier Model Router (workstation)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_SITE_NICE_ID:-your-site-nice-id}"
+    destination: "host.docker.internal"
+    destination-port: 4000
+    full-domain: "litellm-local.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []

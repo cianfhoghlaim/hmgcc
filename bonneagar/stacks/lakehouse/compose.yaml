@@ -1,0 +1,183 @@
+# =============================================================================
+# LAKEHOUSE — HMGCC Sovereign Lakehouse (Garage S3 + DuckLake PG16 + Lakekeeper + LanceDB + FalkorDB)
+# =============================================================================
+# Unified zero-egress analytical & vector/graph lakehouse backing DuckLake 1.0, Garage S3 (`v2.4.1`, including `s3://pulumi-state`), Apache Iceberg REST (`Lakekeeper`), LanceDB v2.2 (`CocoIndex 1.4`), and FalkorDB (`v4.18.11`).
+# =============================================================================
+
+name: lakehouse
+
+services:
+  lakehouse-garage:
+    image: ${GARAGE_IMAGE:-dxflrs/garage:v2.4.1}
+    container_name: ${COMPOSE_PROJECT_NAME:-lakehouse}-lakehouse-garage
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${GARAGE_S3_PORT:-3900}:3900"
+    environment:
+      GARAGE_REGION: "garage"
+    volumes:
+      - lakehouse-garage-meta:/var/lib/garage/meta
+      - lakehouse-garage-data:/var/lib/garage/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3903/health >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - lakehouse-net
+
+  lakehouse-postgres:
+    image: ${LAKEHOUSE_PG_IMAGE:-pgvector/pgvector:pg16}
+    container_name: ${COMPOSE_PROJECT_NAME:-lakehouse}-lakehouse-postgres
+    restart: unless-stopped
+    user: "70:70"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${LAKEHOUSE_PG_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${LAKEHOUSE_PG_USER:-lakekeeper}
+      POSTGRES_DB: ${LAKEHOUSE_PG_DB:-ducklake_catalog}
+      POSTGRES_PASSWORD: ${LAKEHOUSE_PG_PASSWORD:-lakehouse-local-dev}
+    volumes:
+      - lakehouse-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lakekeeper -d ducklake_catalog >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - lakehouse-net
+
+  lakehouse-lakekeeper:
+    image: ${LAKEKEEPER_IMAGE:-quay.io/lakekeeper/catalog:v0.13.1}
+    container_name: ${COMPOSE_PROJECT_NAME:-lakehouse}-lakehouse-lakekeeper
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${LAKEKEEPER_PORT:-8181}:8181"
+    environment:
+      LAKEKEEPER__LISTEN_PORT: "8181"
+      LAKEKEEPER__S3_ENDPOINT: "http://lakehouse-garage:3900"
+    depends_on:
+      lakehouse-garage:
+        condition: service_healthy
+      lakehouse-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8181/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - lakehouse-net
+
+  lakehouse-lancedb:
+    image: ${LANCEDB_SIDECAR_IMAGE:-ghcr.io/hmgcc-platform/lance-namespace-sidecar:v0.3.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-lakehouse}-lakehouse-lancedb
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${LANCEDB_PORT:-8182}:8182"
+    environment:
+      LANCE_ROOT_URI: "s3://hmgcc-lancedb/"
+    volumes:
+      - lakehouse-lance-cache:/var/lib/lancedb
+    depends_on:
+      lakehouse-garage:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8182/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - lakehouse-net
+
+  lakehouse-falkordb:
+    image: ${FALKORDB_IMAGE:-falkordb/falkordb:v4.18.11}
+    container_name: ${COMPOSE_PROJECT_NAME:-lakehouse}-lakehouse-falkordb
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${FALKORDB_PORT:-6380}:6379"
+    volumes:
+      - lakehouse-falkordb-data:/var/lib/falkordb/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p 6379 ping >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - lakehouse-net
+
+volumes:
+  lakehouse-garage-meta:
+    driver: local
+  lakehouse-garage-data:
+    driver: local
+  lakehouse-pgdata:
+    driver: local
+  lakehouse-lance-cache:
+    driver: local
+  lakehouse-falkordb-data:
+    driver: local
+
+networks:
+  lakehouse-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-lakehouse}_net

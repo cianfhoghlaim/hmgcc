@@ -1,0 +1,41 @@
+# =============================================================================
+# PANGOLIN — Pangolin EE Declarative Private-Resource Blueprint
+# =============================================================================
+# Uses flat site niceId placeholders only (nested variable expansion is forbidden).
+
+private-resources:
+  pangolin:
+    name: "Fossorial Pangolin EE 1.28.3 WireGuard ZTNA & Pocket ID OIDC (oci-enclave)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "pangolin"
+    destination-port: 3002
+    full-domain: "pangolin.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  pangolin-local:
+    name: "Fossorial Pangolin EE 1.28.3 WireGuard ZTNA & Pocket ID OIDC (workstation)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_SITE_NICE_ID:-your-site-nice-id}"
+    destination: "host.docker.internal"
+    destination-port: 3002
+    full-domain: "pangolin-local.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []

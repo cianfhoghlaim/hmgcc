@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "paths": {
+      "@hmgcc/ic-ui-theme": ["../../packages/ic-ui-theme/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "bombadil/**/*"]
+}

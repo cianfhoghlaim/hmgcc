@@ -1,0 +1,13 @@
+# =============================================================================
+# LAKEHOUSE — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  lakehouse-lakekeeper:
+    labels:
+      - "pangolin.private-resources.lakehouse.name=HMGCC Sovereign Lakehouse (Garage S3 + DuckLake PG16 + Lakekeeper + LanceDB + FalkorDB)"
+      - "pangolin.private-resources.lakehouse.mode=http"
+      - "pangolin.private-resources.lakehouse.full-domain=lakehouse.hmgcc.internal"
+      - "pangolin.private-resources.lakehouse.destination-port=8181"
+      - "pangolin.private-resources.lakehouse.protocol=http"
+      - "pangolin.private-resources.lakehouse.roles[0]=Member"

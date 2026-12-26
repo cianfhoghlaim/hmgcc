@@ -1,0 +1,20 @@
+# =============================================================================
+# HMGCC-WEB — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  hmgcc-console:
+    ports: !override
+      - "127.0.0.1:${HMGCC_CONSOLE_PORT:-3000}:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - hmgcc-web-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

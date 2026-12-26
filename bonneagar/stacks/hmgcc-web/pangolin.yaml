@@ -1,0 +1,13 @@
+# =============================================================================
+# HMGCC-WEB — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  hmgcc-console:
+    labels:
+      - "pangolin.private-resources.hmgcc-web.name=HMGCC UKIC Analyst Console & AG-UI Hono API"
+      - "pangolin.private-resources.hmgcc-web.mode=http"
+      - "pangolin.private-resources.hmgcc-web.full-domain=console.hmgcc.internal"
+      - "pangolin.private-resources.hmgcc-web.destination-port=3000"
+      - "pangolin.private-resources.hmgcc-web.protocol=http"
+      - "pangolin.private-resources.hmgcc-web.roles[0]=Member"

@@ -1,0 +1,13 @@
+# =============================================================================
+# HMGCC-POC — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  hmgcc-poc-workbench:
+    labels:
+      - "pangolin.private-resources.hmgcc-poc.name=HMGCC Co-Creation Condensed PoC Workbench"
+      - "pangolin.private-resources.hmgcc-poc.mode=http"
+      - "pangolin.private-resources.hmgcc-poc.full-domain=poc.hmgcc.internal"
+      - "pangolin.private-resources.hmgcc-poc.destination-port=2718"
+      - "pangolin.private-resources.hmgcc-poc.protocol=http"
+      - "pangolin.private-resources.hmgcc-poc.roles[0]=Member"

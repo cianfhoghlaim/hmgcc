@@ -1,0 +1,50 @@
+# =============================================================================
+# ADK-WEB — Google DeepMind ADK Web Studio for HMGCC Specialist Fleet
+# =============================================================================
+# Interactive Google DeepMind ADK `v2.16.0` studio (`:8020`) for inspecting and testing the 6-agent HMGCC fleet (`root`, `xray_forensics`, `wargaming_audio`, `smart_assistant`, `oss_compliance`, `osint_defence`).
+# =============================================================================
+
+name: adk-web
+
+services:
+  adk-web:
+    image: ${ADK_WEB_IMAGE:-ghcr.io/hmgcc-platform/adk-web:v2.16.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-adk-web}
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${ADK_WEB_PORT:-8020}:8020"
+    environment:
+      ADK_HOST: "0.0.0.0"
+      ADK_PORT: "8020"
+      CLEARANCE_SCOPE: ${CLEARANCE_SCOPE:-INTERNAL}
+      UNSLOTH_BASE_URL: ${UNSLOTH_BASE_URL:-http://host.docker.internal:8888/v1}
+    volumes:
+      - adk-sessions:/var/lib/adk-web
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8020/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - adk-web-net
+
+volumes:
+  adk-sessions:
+    driver: local
+
+networks:
+  adk-web-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-adk-web}_net

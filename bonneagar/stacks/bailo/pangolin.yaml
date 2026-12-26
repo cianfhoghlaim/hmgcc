@@ -1,0 +1,13 @@
+# =============================================================================
+# BAILO — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  bailo:
+    labels:
+      - "pangolin.private-resources.bailo.name=GCHQ Bailo v2 Model & Dataset Compliance Registry"
+      - "pangolin.private-resources.bailo.mode=http"
+      - "pangolin.private-resources.bailo.full-domain=bailo.hmgcc.internal"
+      - "pangolin.private-resources.bailo.destination-port=8080"
+      - "pangolin.private-resources.bailo.protocol=http"
+      - "pangolin.private-resources.bailo.roles[0]=Member"

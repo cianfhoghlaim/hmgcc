@@ -1,0 +1,108 @@
+version: 1
+category: hmgcc_osint_allowlist
+description: >-
+  Canonical British Isles public-sector OSINT & UKIC/GCHQ/NCSC open-source allowlist
+  for the standalone HMGCC platform. Every DLT source URL MUST appear here or target
+  an approved British Isles public-sector domain (.gov.uk / .mod.uk / .police.uk /
+  .parliament.uk / .gov.ie).
+entries:
+  - category: national_security_engineering
+    body: HMGCC (His Majesty's Government Communications Centre)
+    jurisdiction: uk
+    source_url: https://www.hmgcc.gov.uk/
+  - category: national_security_engineering
+    body: HMGCC Co-Creation Contact & Portal
+    jurisdiction: uk
+    source_url: https://www.hmgcc.gov.uk/contact-us/
+  - category: intelligence_agency
+    body: GCHQ (Government Communications Headquarters)
+    jurisdiction: uk
+    source_url: https://www.gchq.gov.uk/
+  - category: intelligence_agency
+    body: MI5 (Security Service)
+    jurisdiction: uk
+    source_url: https://www.mi5.gov.uk/
+  - category: intelligence_agency
+    body: MI6 (Secret Intelligence Service)
+    jurisdiction: uk
+    source_url: https://www.sis.gov.uk/
+  - category: cyber_security
+    body: National Cyber Security Centre (NCSC)
+    jurisdiction: uk
+    source_url: https://www.ncsc.gov.uk/
+  - category: cyber_security
+    body: NCSC Device Security Guidance Platform Guides
+    jurisdiction: uk
+    source_url: https://www.ncsc.gov.uk/collection/device-security-guidance/platform-guides
+  - category: defence_research
+    body: Defence Science and Technology Laboratory (Dstl)
+    jurisdiction: uk
+    source_url: https://www.gov.uk/government/organisations/defence-science-and-technology-laboratory
+  - category: defence_ministry
+    body: UK Ministry of Defence (MoD)
+    jurisdiction: uk
+    source_url: https://www.gov.uk/government/organisations/ministry-of-defence
+  - category: defence_innovation
+    body: UK Defence Cyber & Specialist Operations Command Wargaming
+    jurisdiction: uk
+    source_url: https://cyberandspecialistoperationscommand.blog.gov.uk/2024/03/19/8-facts-to-level-up-your-knowledge-on-wargames/
+  - category: defence_doctrine
+    body: UK Joint Service Publications (JSP)
+    jurisdiction: uk
+    source_url: https://www.gov.uk/government/collections/jsp-
+  - category: defence_doctrine
+    body: UK Joint Doctrine Publications (JDP)
+    jurisdiction: uk
+    source_url: https://www.gov.uk/government/collections/jdp-
+  - category: ai_ethics_governance
+    body: Responsible Technology Adoption Unit (RTAU) Bias Mitigation
+    jurisdiction: uk
+    source_url: https://rtau.blog.gov.uk/category/bias/
+  - category: intelligence_oversight
+    body: Intelligence and Security Committee of Parliament (ISC)
+    jurisdiction: uk
+    source_url: https://isc.independent.gov.uk/annual-reports
+  - category: intelligence_oversight
+    body: Investigatory Powers Commissioner's Office (IPCO)
+    jurisdiction: uk
+    source_url: https://www.ipco.org.uk/reports
+  - category: intelligence_oversight
+    body: Investigatory Powers Tribunal (IPT)
+    jurisdiction: uk
+    source_url: https://www.investigatorypowerstribunal.org.uk/decisions
+  - category: hmgcc_integration_upstream
+    body: GCHQ Bailo Open-Source ML Compliance Registry
+    jurisdiction: uk
+    source_url: https://github.com/gchq/Bailo
+  - category: hmgcc_integration_upstream
+    body: GCHQ Gaffer Property Graph Database
+    jurisdiction: uk
+    source_url: https://github.com/gchq/Gaffer
+  - category: hmgcc_integration_upstream
+    body: GCHQ Stroom Event-Logging & SIEM Platform
+    jurisdiction: uk
+    source_url: https://github.com/gchq/stroom
+  - category: hmgcc_integration_upstream
+    body: GCHQ CyberChef Data Analysis Workstation
+    jurisdiction: uk
+    source_url: https://github.com/gchq/CyberChef
+  - category: hmgcc_integration_upstream
+    body: UK NCSC Device Security Guidance Configuration Packs
+    jurisdiction: uk
+    source_url: https://github.com/ukncsc/Device-Security-Guidance-Configuration-Packs
+  - category: hmgcc_integration_upstream
+    body: UKIC Intelligence Community UI Kit (MI6 / GCHQ / MI5 / HMGCC)
+    jurisdiction: uk
+    source_url: https://github.com/MI6/ic-ui-kit
+  - category: hmgcc_integration_internal
+    body: GCHQ Bailo In-Enclave Service
+    jurisdiction: uk
+    source_url: http://bailo:8080
+  - category: hmgcc_integration_internal
+    body: GCHQ Gaffer In-Enclave Service
+    jurisdiction: uk
+    source_url: http://gaffer:8080
+  - category: hmgcc_integration_internal
+    body: Garage S3 In-Enclave Object Storage
+    jurisdiction: uk
+    source_url: http://lakehouse-garage:3900

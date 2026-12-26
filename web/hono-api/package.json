@@ -1,0 +1,20 @@
+{
+  "name": "@hmgcc/hono-api",
+  "version": "1.0.0",
+  "description": "Standalone Hono + AG-UI 1.0 SSE & HMGCC OSS Governance API server for air-gapped sovereign analyst enclaves.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

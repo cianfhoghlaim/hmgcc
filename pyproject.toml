@@ -1,0 +1,233 @@
+[project]
+name = "hmgcc-cocreation-platform"
+version = "0.1.0"
+description = "HMGCC Co-Creation Sovereign Hardware Forensics, Macro-Topological X-Ray Verification, Defence Wargaming Audio, Grounded 4GB-VRAM Analyst Workstation, UKIC/GCHQ OSS Governance (Bailo, Gaffer, Stroom, CyberChef, IC UI Kit, NCSC Device Security), and Air-Gapped Bonneagar Enclave Monorepo."
+readme = "README.md"
+requires-python = ">=3.13,<3.15"
+license = { file = "LICENSE.md" }
+authors = [{ name = "Cian Pierce Lyons (Cian Mac Liatháin)" }]
+keywords = [
+    "hmgcc",
+    "co-creation",
+    "hardware-forensics",
+    "xray-verification",
+    "air-gap",
+    "bailo",
+    "gaffer",
+    "stroom",
+    "cyberchef",
+    "ukic",
+    "dagster",
+    "dlt",
+    "baml",
+    "cocoindex",
+    "ducklake",
+]
+
+dependencies = [
+    "agno>=3.3.0",
+    "baml-py>=0.226.3",
+    "beautifulsoup4>=4.12",
+    "cocoindex>=1.4.0,<2.0.0",
+    "dagster>=1.13.32",
+    "dagster-dg-cli>=1.13.32",
+    "dagster-dlt>=0.29.19",
+    "dagster-webserver>=1.13.32",
+    "dlt[ducklake,duckdb,motherduck,filesystem]>=1.33.0",
+    "duckdb>=1.5.5",
+    "fastapi>=0.115.0,<0.140",
+    "google-adk>=2.16.0,<3",
+    "google-antigravity>=0.1.24; sys_platform == 'darwin' or sys_platform == 'linux' or sys_platform == 'win32'",
+    "google-genai>=3.7.0",
+    "hmgcc-agui-bridge",
+    "hmgcc-codeolas",
+    "hmgcc-dlt-common",
+    "hmgcc-fleet",
+    "hmgcc-model-registry",
+    "hmgcc-observability",
+    "hmgcc-oss-browser",
+    "hmgcc-theming",
+    "httpx>=0.27,<1.0",
+    "ibis-framework[duckdb]>=10",
+    "lancedb>=0.42.1",
+    "langfuse>=4.7.0,<5.0",
+    "litellm>=1.112.0",
+    "logfire>=4.15.1",
+    "marimo>=0.26.0",
+    "mlflow>=3.18.0",
+    "numpy>=2.1.0",
+    "openai>=2.32.0",
+    "pdfplumber>=0.11.4",
+    "pillow>=10.4.0",
+    "polars>=1.26.0",
+    "pyarrow>=25.0.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2",
+    "pymupdf>=1.24",
+    "pypdf>=5.1.0",
+    "pyyaml>=6.0",
+    "ragas>=0.4.0",
+    "scipy>=1.14.0",
+    "structlog>=25",
+    "tenacity>=9,<10",
+    "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "docling>=2.0.0",
+    "marker-pdf>=1.0.0",
+    "unstructured>=0.18.0",
+]
+ml = [
+    "sentence-transformers>=3.0.0",
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "transformers>=4.46.0",
+]
+training = [
+    "mlx>=0.22.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "peft>=0.13.0",
+    "torch>=2.5.0",
+    "transformers>=4.46.0",
+    "trl>=0.12.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+include = [
+    "*.py",
+    "**/*.py",
+    "**/__init__.py",
+]
+exclude = [
+    "stedding/**",
+    "hmgcc_corpus_raw/**",
+    ".agents/**",
+    ".cocoindex_code/**",
+    "bonneagar/stacks/**",
+    "docs/**",
+    "notebooks/**",
+    "web/**",
+    "tests/**",
+    "**/test_*.py",
+    "**/*_test.py",
+    ".venv/**",
+    "node_modules/**",
+    "__pycache__/**",
+]
+
+[tool.uv]
+managed = true
+package = true
+override-dependencies = [
+    "watchdog>=7.0.0",
+    "google-genai>=3.7.0",
+    "protobuf>=7.35",
+]
+
+[tool.uv.sources]
+hmgcc-agui-bridge = { workspace = true }
+hmgcc-codeolas = { workspace = true }
+hmgcc-dlt-common = { workspace = true }
+hmgcc-fleet = { workspace = true }
+hmgcc-model-registry = { workspace = true }
+hmgcc-observability = { workspace = true }
+hmgcc-oss-browser = { workspace = true }
+hmgcc-theming = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = [
+    "baml_client",
+    "baml_client_ts",
+    ".venv",
+    "node_modules",
+    "docs",
+    "stedding",
+    "hmgcc_corpus_raw",
+    ".cocoindex_code",
+    "notebooks",
+]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "hmgcc_platform",
+    "cianfhoghlaim",
+    "meaisinfhoghlaim",
+    "agents",
+    "dlt_sources",
+    "cocoindex_flows",
+    "orchestration",
+    "motherduck",
+]
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = [
+    "baml_client_ts/",
+    "docs/",
+    "stedding/",
+    "hmgcc_corpus_raw/",
+    "notebooks/",
+    ".venv/",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = [
+    ".",
+    "packages/model-registry/src",
+    "packages/dlt-common/src",
+    "packages/agui-bridge/src",
+    "packages/observability/src",
+    "packages/theming/src",
+    "packages/fleet/src",
+    "packages/oss-browser/src",
+    "packages/codeolas/src",
+]
+testpaths = ["tests", "packages"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+addopts = "-ra -q"
+
+[tool.dlt]
+destination = "ducklake"
+
+[tool.dlt.sources.hmgcc]
+dataset_name = "hmgcc_cocreation"
+
+[tool.dlt.sources.hardware_forensics]
+dataset_name = "hmgcc_hardware_forensics"
+
+[tool.dlt.sources.defence]
+dataset_name = "uk_defence_osint"
+
+[tool.dlt.sources.cyber_oversight]
+dataset_name = "uk_cyber_oversight"
+
+[tool.dlt.sources.geospatial_forensics]
+dataset_name = "h3_corridor_forensics"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15.0",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.11.0",
+]

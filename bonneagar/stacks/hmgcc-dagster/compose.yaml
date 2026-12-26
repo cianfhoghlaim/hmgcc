@@ -1,0 +1,160 @@
+# =============================================================================
+# HMGCC-DAGSTER — HMGCC 5-Stage Dagster Asset Orchestrator
+# =============================================================================
+# Executes the 5-stage Dagster 1.13+ asset graph (`0_foundation` -> `1_ingestion` -> `2_extraction` -> `3_indexing` -> `4_analytics` -> `5_agent_ops` TRL/IP/AirGap checks).
+# =============================================================================
+
+name: hmgcc-dagster
+
+services:
+  hmgcc-dagster-webserver:
+    image: ${HMGCC_DAGSTER_IMAGE:-ghcr.io/hmgcc-platform/hmgcc-dagster:1.13.2}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-dagster}-hmgcc-dagster-webserver
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${HMGCC_DAGSTER_PORT:-3010}:3010"
+    environment:
+      DAGSTER_HOME: "/opt/dagster/dagster_home"
+      DAGSTER_PG_HOST: "hmgcc-dagster-postgres"
+      DAGSTER_CODE_HOST: "hmgcc-dagster-code"
+      DAGSTER_CODE_PORT: "4010"
+      USE_LOCAL_SCRAPES: ${USE_LOCAL_SCRAPES:-true}
+    volumes:
+      - hmgcc-dagster-home:/opt/dagster/dagster_home
+    depends_on:
+      hmgcc-dagster-postgres:
+        condition: service_healthy
+      hmgcc-dagster-code:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3010/server_info >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - hmgcc-dagster-net
+
+  hmgcc-dagster-daemon:
+    image: ${HMGCC_DAGSTER_IMAGE:-ghcr.io/hmgcc-platform/hmgcc-dagster:1.13.2}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-dagster}-hmgcc-dagster-daemon
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    command:
+      - "dagster-daemon"
+      - "run"
+    environment:
+      DAGSTER_HOME: "/opt/dagster/dagster_home"
+      DAGSTER_PG_HOST: "hmgcc-dagster-postgres"
+      USE_LOCAL_SCRAPES: ${USE_LOCAL_SCRAPES:-true}
+    volumes:
+      - hmgcc-dagster-home:/opt/dagster/dagster_home
+    depends_on:
+      hmgcc-dagster-postgres:
+        condition: service_healthy
+      hmgcc-dagster-code:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f dagster-daemon >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - hmgcc-dagster-net
+
+  hmgcc-dagster-code:
+    image: ${HMGCC_DAGSTER_CODE_IMAGE:-ghcr.io/hmgcc-platform/hmgcc-dagster-code:1.13.2}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-dagster}-hmgcc-dagster-code
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${HMGCC_DAGSTER_CODE_PORT:-4010}:4010"
+    environment:
+      CLEARANCE_SCOPE: ${CLEARANCE_SCOPE:-INTERNAL}
+      USE_LOCAL_SCRAPES: ${USE_LOCAL_SCRAPES:-true}
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - hmgcc-dagster-storage:/var/lib/hmgcc-lakehouse
+    healthcheck:
+      test: ["CMD-SHELL", "dagster api grpc-health-check -h 127.0.0.1 -p 4010 >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+    networks:
+      - hmgcc-dagster-net
+
+  hmgcc-dagster-postgres:
+    image: ${HMGCC_DAGSTER_PG_IMAGE:-postgres:16.15-alpine3.23}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-dagster}-hmgcc-dagster-postgres
+    restart: unless-stopped
+    user: "70:70"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      POSTGRES_USER: ${DAGSTER_PG_USER:-dagster}
+      POSTGRES_DB: ${DAGSTER_PG_DB:-dagster}
+      POSTGRES_PASSWORD: ${DAGSTER_PG_PASSWORD:-dagster-local-dev}
+    volumes:
+      - hmgcc-dagster-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dagster -d dagster >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - hmgcc-dagster-net
+
+volumes:
+  hmgcc-dagster-home:
+    driver: local
+  hmgcc-dagster-storage:
+    driver: local
+  hmgcc-dagster-pgdata:
+    driver: local
+
+networks:
+  hmgcc-dagster-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-hmgcc-dagster}_net

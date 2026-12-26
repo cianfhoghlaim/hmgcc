@@ -1,0 +1,90 @@
+# =============================================================================
+# HMGCC-WEB — HMGCC UKIC Analyst Console & AG-UI Hono API
+# =============================================================================
+# Production UKIC `ic-ui-kit` Vite/React Analyst Console (`:3000`) with `UK OFFICIAL` protective marking banners paired with the Hono + oRPC + AG-UI 1.0 SSE API (`:8787`).
+# =============================================================================
+
+name: hmgcc-web
+
+services:
+  hmgcc-console:
+    image: ${HMGCC_CONSOLE_IMAGE:-ghcr.io/hmgcc-platform/hmgcc-console:0.2.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-web}-hmgcc-console
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    ports:
+      - "127.0.0.1:${HMGCC_CONSOLE_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: "production"
+      HMGCC_API_INTERNAL_URL: ${HMGCC_API_INTERNAL_URL:-http://hmgcc-hono-api:8787}
+      IC_CLASSIFICATION_BANNER: ${IC_CLASSIFICATION_BANNER:-OFFICIAL}
+    depends_on:
+      hmgcc-hono-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/ >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - hmgcc-web-net
+
+  hmgcc-hono-api:
+    image: ${HMGCC_HONO_API_IMAGE:-ghcr.io/hmgcc-platform/hmgcc-hono-api:0.2.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-hmgcc-web}-hmgcc-hono-api
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    ports:
+      - "127.0.0.1:${HMGCC_HONO_API_PORT:-8787}:8787"
+    environment:
+      NODE_ENV: "production"
+      PORT: "8787"
+      CLEARANCE_SCOPE: ${CLEARANCE_SCOPE:-INTERNAL}
+      UNSLOTH_BASE_URL: ${UNSLOTH_BASE_URL:-http://host.docker.internal:8888/v1}
+      AGUI_SSE_HEARTBEAT_MS: "15000"
+    volumes:
+      - hmgcc-web-state:/var/lib/hmgcc-web
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8787/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - hmgcc-web-net
+
+volumes:
+  hmgcc-web-state:
+    driver: local
+
+networks:
+  hmgcc-web-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-hmgcc-web}_net

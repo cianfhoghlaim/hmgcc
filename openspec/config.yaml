@@ -1,0 +1,12 @@
+# OpenSpec v2.3 Configuration — HMGCC Sovereign Co-Creation Platform
+schema: spec-driven
+
+project:
+  name: hmgcc
+  flows:
+    - root
+    - xray-forensics
+    - wargaming-audio
+    - grounded-workstation
+    - lakehouse-agents
+    - bonneagar-enclave

@@ -1,0 +1,25 @@
+# =============================================================================
+# HMGCC-WEB — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  hmgcc-console:
+    ports: !override
+      - "127.0.0.1:${HMGCC_CONSOLE_PORT:-3000}:3000"
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  hmgcc-hono-api:
+    ports: !reset []
+    environment:
+      CLEARANCE_SCOPE: "RESTRICTED"
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  hmgcc-web-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-hmgcc-web}_airgap_net

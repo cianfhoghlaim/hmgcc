@@ -1,0 +1,13 @@
+# =============================================================================
+# HMGCC-DAGSTER — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  hmgcc-dagster-webserver:
+    labels:
+      - "pangolin.private-resources.hmgcc-dagster.name=HMGCC 5-Stage Dagster Asset Orchestrator"
+      - "pangolin.private-resources.hmgcc-dagster.mode=http"
+      - "pangolin.private-resources.hmgcc-dagster.full-domain=dagster.hmgcc.internal"
+      - "pangolin.private-resources.hmgcc-dagster.destination-port=3010"
+      - "pangolin.private-resources.hmgcc-dagster.protocol=http"
+      - "pangolin.private-resources.hmgcc-dagster.roles[0]=Member"

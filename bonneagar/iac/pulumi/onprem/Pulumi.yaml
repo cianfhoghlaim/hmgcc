@@ -1,0 +1,5 @@
+name: hmgcc-airgap-onprem
+runtime: nodejs
+description: Disconnected wired-only HMGCC / Cranfield on-premises evaluation enclave (4-8 GB VRAM workstation / vSphere) with internal=true Docker bridges.
+backend:
+  url: file://../../../../stedding/hmgcc_pulumi_state

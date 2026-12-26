@@ -1,0 +1,20 @@
+# =============================================================================
+# HMGCC-POC — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  hmgcc-poc-workbench:
+    ports: !override
+      - "127.0.0.1:${HMGCC_POC_PORT:-2728}:2718"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - hmgcc-poc-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

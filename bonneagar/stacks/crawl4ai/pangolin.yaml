@@ -1,0 +1,13 @@
+# =============================================================================
+# CRAWL4AI — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  crawl4ai:
+    labels:
+      - "pangolin.private-resources.crawl4ai.name=Crawl4AI Allowlisted OSINT Crawler & Native MCP Server"
+      - "pangolin.private-resources.crawl4ai.mode=http"
+      - "pangolin.private-resources.crawl4ai.full-domain=crawl4ai.hmgcc.internal"
+      - "pangolin.private-resources.crawl4ai.destination-port=11235"
+      - "pangolin.private-resources.crawl4ai.protocol=http"
+      - "pangolin.private-resources.crawl4ai.roles[0]=Member"

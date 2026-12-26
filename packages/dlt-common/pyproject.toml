@@ -1,0 +1,19 @@
+[project]
+name = "hmgcc-dlt-common"
+version = "0.1.0"
+description = "Shared dlt 1.33+ & DuckLake 1.0 / LanceDB v2.2 offline-first ingestion helpers for HMGCC Co-Creation."
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "polars>=1.26.0",
+    "dlt>=1.25.0",
+    "duckdb>=1.5.5",
+    "lancedb>=0.39.0",
+    "httpx>=0.27.0"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hmgcc_platform", "src/cianfhoghlaim"]

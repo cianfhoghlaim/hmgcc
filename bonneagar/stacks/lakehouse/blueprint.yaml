@@ -1,0 +1,41 @@
+# =============================================================================
+# LAKEHOUSE — Pangolin EE Declarative Private-Resource Blueprint
+# =============================================================================
+# Uses flat site niceId placeholders only (nested variable expansion is forbidden).
+
+private-resources:
+  lakehouse:
+    name: "HMGCC Sovereign Lakehouse (Garage S3 + DuckLake PG16 + Lakekeeper + LanceDB + FalkorDB) (oci-enclave)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_OCI_SITE_NICE_ID:-your-oci-site-nice-id}"
+    destination: "lakehouse-lakekeeper"
+    destination-port: 8181
+    full-domain: "lakehouse.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []
+
+  lakehouse-local:
+    name: "HMGCC Sovereign Lakehouse (Garage S3 + DuckLake PG16 + Lakekeeper + LanceDB + FalkorDB) (workstation)"
+    mode: "http"
+    scheme: "http"
+    ssl: true
+    sites:
+      - "${PANGOLIN_SITE_NICE_ID:-your-site-nice-id}"
+    destination: "host.docker.internal"
+    destination-port: 8181
+    full-domain: "lakehouse-local.hmgcc.internal"
+    protocol: "http"
+    enabled: true
+    users:
+      - "${ADMIN_EMAIL:-admin@hmgcc.internal}"
+    roles:
+      - "Member"
+    machines: []

@@ -1,0 +1,9 @@
+# Códeolas catalog — Bonneagar IaC & Sovereign Enclave Infrastructure Stacks.
+
+- {id: github.pocket-id.pocket-id, kind: github_repo, domain: software_stack, title: Pocket ID, locator: pocket-id/pocket-id, tags: [infra, docker, bonneagar, auth]}
+- {id: github.moghtech.komodo, kind: github_repo, domain: software_stack, title: Komodo, locator: moghtech/komodo, tags: [infra, docker, bonneagar, gitops]}
+- {id: github.fosrl.newt, kind: github_repo, domain: software_stack, title: Newt (Pangolin Site), locator: fosrl/newt, tags: [infra, docker, bonneagar, tunnel]}
+- {id: github.deuxfleurs.garage, kind: github_repo, domain: software_stack, title: Garage S3, locator: deuxfleurs-org/garage, tags: [infra, docker, bonneagar, storage]}
+- {id: github.dgtlmoon.changedetection, kind: github_repo, domain: software_stack, title: ChangeDetection.io, locator: dgtlmoon/changedetection.io, tags: [infra, docker, bonneagar, monitoring]}
+- {id: github.traefik.traefik, kind: github_repo, domain: software_stack, title: Traefik, locator: traefik/traefik, tags: [infra, docker, bonneagar, proxy]}
+- {id: github.lakekeeper.lakekeeper, kind: github_repo, domain: software_stack, title: Lakekeeper (Rust Iceberg REST Catalog), locator: lakekeeper/lakekeeper, tags: [infra, docker, bonneagar, iceberg]}

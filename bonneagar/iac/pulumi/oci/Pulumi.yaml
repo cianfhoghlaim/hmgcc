@@ -1,0 +1,5 @@
+name: hmgcc-sovereign-oci
+runtime: nodejs
+description: Sovereign OCI ARM64 enclave running Pangolin EE 1.28.3, Komodo v2 Outbound PKI Core, and Infisical v0.167.8 with self-hosted Pulumi state.
+backend:
+  url: file://../../../../stedding/hmgcc_pulumi_state

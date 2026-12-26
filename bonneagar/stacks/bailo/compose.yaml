@@ -1,0 +1,112 @@
+# =============================================================================
+# BAILO — GCHQ Bailo v2 Model & Dataset Compliance Registry
+# =============================================================================
+# GCHQ Bailo (`Apache-2.0`) model and dataset governance registry storing Bailo v2 Model Cards, Data Cards, `deliverable_to_hmgcc` royalty-free attestations, and TRL gates.
+# =============================================================================
+
+name: bailo
+
+services:
+  bailo:
+    image: ${BAILO_IMAGE:-ghcr.io/gchq/bailo:2.0.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-bailo}
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${BAILO_PORT:-8080}:8080"
+    environment:
+      NODE_ENV: "production"
+      BAILO_MONGO_URL: ${BAILO_MONGO_URL:-mongodb://bailo-mongo:27017/bailo}
+      BAILO_S3_ENDPOINT_URL: ${BAILO_S3_ENDPOINT_URL:-http://lakehouse-garage:3900}
+      BAILO_S3_BUCKET: ${BAILO_S3_BUCKET:-bailo-artefacts}
+      BAILO_REDIS_URL: ${BAILO_REDIS_URL:-redis://bailo-redis:6379}
+    volumes:
+      - bailo-uploads:/data/uploads
+    depends_on:
+      bailo-mongo:
+        condition: service_healthy
+      bailo-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v2/health | grep -qE '^(200|401)$'"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+    networks:
+      - bailo-net
+
+  bailo-mongo:
+    image: ${BAILO_MONGO_IMAGE:-mongo:7.0.14}
+    container_name: ${COMPOSE_PROJECT_NAME:-bailo}-bailo-mongo
+    restart: unless-stopped
+    user: "999:999"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - bailo-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - bailo-net
+
+  bailo-redis:
+    image: ${BAILO_REDIS_IMAGE:-redis:7.2.6-alpine}
+    container_name: ${COMPOSE_PROJECT_NAME:-bailo}-bailo-redis
+    restart: unless-stopped
+    user: "999:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - bailo-redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - bailo-net
+
+volumes:
+  bailo-uploads:
+    driver: local
+  bailo-mongo-data:
+    driver: local
+  bailo-redis-data:
+    driver: local
+
+networks:
+  bailo-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-bailo}_net

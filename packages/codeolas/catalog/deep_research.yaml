@@ -1,0 +1,26 @@
+# Códeolas catalog — Local Air-Gapped Deep Research & In-Tree Bid Syntheses.
+
+- id: local.stedding.deep-research
+  kind: local_path
+  domain: deep_research
+  sruth_vertical: hmgcc
+  title: Local Air-Gapped Deep Research Vault (stedding/deep_research)
+  locator: ../stedding/deep_research
+  private: true
+  tags: [deep-research, stedding, local-vault, airgap]
+  notes: >-
+    Gitignored local research drop-zone processed exclusively via zero-egress
+    local Unsloth Gemma 4 (:8888).
+
+- id: local.hmgcc.adjacent-research
+  kind: local_path
+  domain: deep_research
+  sruth_vertical: hmgcc
+  title: HMGCC Adjacent Hardware, H3 Spatial, OSINT & Enclave Research Guides
+  locator: docs/adjacent-research
+  private: false
+  tags: [hmgcc, hardware-forensics, h3, osint, lakehouse, airgap]
+  notes: >-
+    In-tree refactored HMGCC research guides covering corridor forensics,
+    UK defence OSINT governance, DuckLake/CocoIndex/UKIC web architecture,
+    and disconnected air-gap deployment operations.

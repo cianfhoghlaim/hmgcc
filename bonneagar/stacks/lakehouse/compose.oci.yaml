@@ -1,0 +1,20 @@
+# =============================================================================
+# LAKEHOUSE — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  lakehouse-lakekeeper:
+    ports: !override
+      - "127.0.0.1:${LAKEKEEPER_PORT:-8181}:8181"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - lakehouse-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

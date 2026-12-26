@@ -1,0 +1,43 @@
+# =============================================================================
+# CRAWL4AI — Crawl4AI Allowlisted OSINT Crawler & Native MCP Server
+# =============================================================================
+# Self-hosted Crawl4AI (`0.9.6`, `:11235`) with bearer auth and native MCP SSE/HTTP for Zone-A allowlisted UK MoD, Dstl, jHub, Cranfield, and NCSC OSINT ingestion.
+# =============================================================================
+
+name: crawl4ai
+
+services:
+  crawl4ai:
+    image: ${CRAWL4AI_IMAGE:-unclecode/crawl4ai:0.9.6}
+    container_name: ${COMPOSE_PROJECT_NAME:-crawl4ai}
+    restart: unless-stopped
+    user: "appuser"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    shm_size: "1gb"
+    ports:
+      - "127.0.0.1:${CRAWL4AI_PORT:-11235}:11235"
+    environment:
+      MAX_CONCURRENT_TASKS: ${MAX_CONCURRENT_TASKS:-2}
+      MEMORY_THRESHOLD_PERCENT: "80"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:11235/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 768M
+    networks:
+      - crawl4ai-net
+
+networks:
+  crawl4ai-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-crawl4ai}_net

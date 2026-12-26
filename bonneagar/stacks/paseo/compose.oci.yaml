@@ -1,0 +1,20 @@
+# =============================================================================
+# PASEO — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  paseo:
+    ports: !override
+      - "127.0.0.1:${PASEO_PORT:-6767}:6767"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - paseo-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

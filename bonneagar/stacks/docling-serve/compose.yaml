@@ -1,0 +1,48 @@
+# =============================================================================
+# DOCLING-SERVE — Docling Offline Multimodal PDF & Schematic OCR Server
+# =============================================================================
+# Self-hosted Docling (`v0.4.0`) document & engineering schematic layout extraction service powering offline ICS manual and hardware datasheet ingestion (`:5001`).
+# =============================================================================
+
+name: docling-serve
+
+services:
+  docling-serve:
+    image: ${DOCLING_IMAGE:-ghcr.io/ds4sd/docling-serve:v0.4.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-docling-serve}
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${DOCLING_PORT:-5001}:5001"
+    environment:
+      DOCLING_SERVE_ENABLE_UI: "false"
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - docling-models:/var/lib/docling
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5001/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+    networks:
+      - docling-serve-net
+
+volumes:
+  docling-models:
+    driver: local
+
+networks:
+  docling-serve-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-docling-serve}_net

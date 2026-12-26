@@ -1,0 +1,20 @@
+# =============================================================================
+# CRAWL4AI — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  crawl4ai:
+    ports: !override
+      - "127.0.0.1:${CRAWL4AI_PORT:-11235}:11235"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - crawl4ai-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

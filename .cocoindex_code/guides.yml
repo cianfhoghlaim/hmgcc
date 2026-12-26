@@ -1,0 +1,74 @@
+# ccc guides.yml — concept guides for the HMGCC Co-Creation Sovereign Assurance Platform
+
+- title: "HMGCC Co-Creation Counterfeit Phone Finder (PHOTON-TOPO) & Condensed PoC"
+  description: |
+    Physics-Guided Procedural Threat-Mutation (polychromatic Beer-Lambert X-ray
+    attenuation across 12 smartphone models / 5 OEMs), 4-class covert implant
+    mutation, Macro-Topological X-Ray Verification Engine, .HIF / NEMA DICOS .dcs
+    scanner codecs, and the Jan 14 / Feb 4 HMGCC Co-Creation bid package.
+  files:
+    - README.md
+    - .agents/skills/hmgcc-cocreation/SKILL.md
+    - docs/bid/README.md
+    - docs/bid/STAGE1-JAN14-PITCH.md
+    - docs/bid/STAGE2-12-WEEK-SPECIFICATION.md
+    - docs/bid/ARCHITECTURE-AND-OSS-INTEGRATION.md
+  tags: [hmgcc, photon-topo, xray, counterfeit-phone, dicos, hif, beer-lambert]
+  domain: "01-xray-forensics"
+
+- title: "UKIC / GCHQ / NCSC Open-Source Governance (Bailo, Gaffer, Stroom, CyberChef, IC UI Kit)"
+  description: |
+    Typed Python adapters and 6-file GOLD_STANDARD Docker Compose stacks for
+    GCHQ Bailo v2 Model/Data Cards, GCHQ Gaffer v2.3 Entity/Edge topology graphs,
+    GCHQ Stroom OFFICIAL event-logging v4.2 JSONL, GCHQ CyberChef HITL binary
+    inspection recipes, UKIC ic-ui-kit protective marking UI, and NCSC Device
+    Security Guidance air-gap compliance checks.
+  files:
+    - .agents/skills/hmgcc-cocreation/SKILL.md
+    - packages/codeolas/catalog/hmgcc_cocreation.yaml
+    - docs/bid/ARCHITECTURE-AND-OSS-INTEGRATION.md
+    - docs/corpus/04-HMGCC-OSS-AND-INFRA-TOOLING.md
+  tags: [bailo, gaffer, stroom, cyberchef, ic-ui-kit, ncsc, ukic, gchq]
+  domain: "02-ukic-oss-governance"
+
+- title: "ADR-004 Option C IP Firewall, Royalty-Free Datasets & UKRI TRL 1-9 Governance"
+  description: |
+    Dual-zone Apache-2.0 contract deliverable carve-out vs British Isles
+    public-sector OSINT governance, fail-closed deliverable_to_hmgcc dataset
+    provenance firewall, OSINT URL allowlist, and UKRI/STFC TRL 4 -> TRL 7
+    readiness assessment gates.
+  files:
+    - LICENSE.md
+    - docs/bid/IP-LICENSING-AND-TRL-EVIDENCE.md
+    - docs/bid/TRL-COMPLIANCE.md
+  tags: [license, apache-2.0, adr-004, trl, ukri, cranfield, provenance]
+  domain: "03-ip-and-trl"
+
+- title: "Five Future Best Plans & OpenSpec v2.3 Capability Roadmap"
+  description: |
+    Strategic 5-plan portfolio: (1) 3D CBCT & Border Force Pilot, (2) Multi-Modal
+    Supply-Chain & CNI Hardware Implant Lab, (3) Wired-Only 18-Speaker Defence
+    Wargaming Audio & .odt AAR Engine, (4) Zero-Egress 4GB-VRAM Grounded Analyst
+    Workstation, and (5) Commercial Dual-Use Sovereign Enclave Appliance.
+  files:
+    - docs/plans/00-FIVE-FUTURE-BEST-PLANS-MASTER-STRATEGY.md
+    - openspec/ACTIVE_ROADMAP.md
+    - openspec/AGENTS.md
+  tags: [plans, openspec, roadmap, cbct, wargaming, smart-assistant, sovereign-box]
+  domain: "04-five-future-plans"
+
+- title: "Air-Gapped Sovereign Enclave Infrastructure (Bonneagar, Komodo v2, Pangolin EE, Locket)"
+  description: |
+    18-stack 6-file GOLD_STANDARD Docker Compose fleet with compose.airgap.yaml
+    zero-egress internal networks, self-hosted 4-tier Pulumi state (never Pulumi
+    Cloud), Infisical + Locket tmpfs secrets, Komodo v2 GitOps, and Pangolin EE.
+  files:
+    - GEMINI.md
+    - AGENTS.md
+    - .infisical.env
+    - .agents/skills/stacks-sync/SKILL.md
+    - .agents/skills/secrets-management/SKILL.md
+    - .agents/skills/pangolin/SKILL.md
+    - .agents/skills/komodo/SKILL.md
+  tags: [bonneagar, airgap, komodo, pangolin, locket, infisical, pulumi, garage]
+  domain: "05-sovereign-enclave"

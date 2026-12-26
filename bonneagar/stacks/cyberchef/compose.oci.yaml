@@ -1,0 +1,20 @@
+# =============================================================================
+# CYBERCHEF — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  cyberchef:
+    ports: !override
+      - "127.0.0.1:${CYBERCHEF_PORT:-8440}:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - cyberchef-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

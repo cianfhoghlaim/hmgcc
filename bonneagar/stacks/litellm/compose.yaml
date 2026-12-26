@@ -1,0 +1,77 @@
+# =============================================================================
+# LITELLM — LiteLLM Sovereign 3-Tier Model Router
+# =============================================================================
+# Unified LLM gateway (`v1.109.1`, `:4000`) enforcing the 3-tier routing policy (Gemini 4 Carbon/Neon/Hydrogen -> Vertex AI -> Tier-3 local Unsloth Gemma 4 `:8888`).
+# =============================================================================
+
+name: litellm
+
+services:
+  litellm:
+    image: ${LITELLM_IMAGE:-ghcr.io/berriai/litellm-database:v1.109.1}
+    container_name: ${COMPOSE_PROJECT_NAME:-litellm}
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${LITELLM_PORT:-4000}:4000"
+    environment:
+      LITELLM_MODE: "PRODUCTION"
+      UNSLOTH_BASE_URL: ${UNSLOTH_BASE_URL:-http://host.docker.internal:8888/v1}
+      REDIS_HOST: "litellm-redis"
+      REDIS_PORT: "6379"
+    depends_on:
+      litellm-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:4000/health/readiness >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - litellm-net
+
+  litellm-redis:
+    image: ${LITELLM_REDIS_IMAGE:-redis:7.2.6-alpine}
+    container_name: ${COMPOSE_PROJECT_NAME:-litellm}-litellm-redis
+    restart: unless-stopped
+    user: "999:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - litellm-redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - litellm-net
+
+volumes:
+  litellm-redis-data:
+    driver: local
+
+networks:
+  litellm-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-litellm}_net

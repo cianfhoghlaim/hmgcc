@@ -1,0 +1,19 @@
+# =============================================================================
+# UNSLOTH-SERVE — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  unsloth-serve:
+    ports: !override
+      - "127.0.0.1:${UNSLOTH_PORT:-8888}:8888"
+    environment:
+      UNSLOTH_MODEL_ID: "unsloth/gemma-4-E4B-it-GGUF:UD-Q4_K_XL"
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  unsloth-serve-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-unsloth-serve}_airgap_net

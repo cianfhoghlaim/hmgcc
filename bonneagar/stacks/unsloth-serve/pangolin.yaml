@@ -1,0 +1,13 @@
+# =============================================================================
+# UNSLOTH-SERVE — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  unsloth-serve:
+    labels:
+      - "pangolin.private-resources.unsloth-serve.name=Unsloth Studio Local Gemma 4 GGUF Inference Server"
+      - "pangolin.private-resources.unsloth-serve.mode=http"
+      - "pangolin.private-resources.unsloth-serve.full-domain=unsloth.hmgcc.internal"
+      - "pangolin.private-resources.unsloth-serve.destination-port=8888"
+      - "pangolin.private-resources.unsloth-serve.protocol=http"
+      - "pangolin.private-resources.unsloth-serve.roles[0]=Member"

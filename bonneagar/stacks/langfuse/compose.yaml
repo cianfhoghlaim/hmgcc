@@ -1,0 +1,138 @@
+# =============================================================================
+# LANGFUSE — Langfuse v4 OpenTelemetry Agent & BAML Observability
+# =============================================================================
+# Self-hosted Langfuse (`4.7.0`, `:3001`) OpenTelemetry trace, prompt, and RAGAS evaluation server for Mode-A R&D agent and BAML extraction pipelines.
+# =============================================================================
+
+name: langfuse
+
+services:
+  langfuse-web:
+    image: ${LANGFUSE_IMAGE:-langfuse/langfuse:4.7.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-langfuse}-langfuse-web
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${LANGFUSE_PORT:-3001}:3000"
+    environment:
+      NEXTAUTH_URL: ${LANGFUSE_NEXTAUTH_URL:-https://langfuse.hmgcc.internal}
+      CLICKHOUSE_URL: "http://langfuse-clickhouse:8123"
+      REDIS_HOST: "langfuse-redis"
+    depends_on:
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/public/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - langfuse-net
+
+  langfuse-worker:
+    image: ${LANGFUSE_WORKER_IMAGE:-langfuse/langfuse-worker:4.7.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-langfuse}-langfuse-worker
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      CLICKHOUSE_URL: "http://langfuse-clickhouse:8123"
+      REDIS_HOST: "langfuse-redis"
+    depends_on:
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3030/api/health >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - langfuse-net
+
+  langfuse-clickhouse:
+    image: ${LANGFUSE_CLICKHOUSE_IMAGE:-clickhouse/clickhouse-server:25.8.2}
+    container_name: ${COMPOSE_PROJECT_NAME:-langfuse}-langfuse-clickhouse
+    restart: unless-stopped
+    user: "101:101"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - langfuse-clickhouse-data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - langfuse-net
+
+  langfuse-redis:
+    image: ${LANGFUSE_REDIS_IMAGE:-redis:7.2.6-alpine}
+    container_name: ${COMPOSE_PROJECT_NAME:-langfuse}-langfuse-redis
+    restart: unless-stopped
+    user: "999:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - langfuse-redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - langfuse-net
+
+volumes:
+  langfuse-clickhouse-data:
+    driver: local
+  langfuse-redis-data:
+    driver: local
+
+networks:
+  langfuse-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-langfuse}_net

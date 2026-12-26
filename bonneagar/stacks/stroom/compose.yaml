@@ -1,0 +1,102 @@
+# =============================================================================
+# STROOM — GCHQ Stroom OFFICIAL Audit & event-logging SIEM
+# =============================================================================
+# GCHQ Stroom (`Apache-2.0`) `event-logging:v4.2` SIEM and datafeed sink ingesting `OFFICIAL` audit JSONL/XML streams and Human-in-the-Loop (HITL) analyst confirmations.
+# =============================================================================
+
+name: stroom
+
+services:
+  stroom:
+    image: ${STROOM_IMAGE:-gchq/stroom:v7.9.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-stroom}
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /stroom/lmdb_library:rw,noexec,nosuid,size=512m
+    ports:
+      - "127.0.0.1:${STROOM_PORT:-8084}:8080"
+    environment:
+      IN_DOCKER: "true"
+      STROOM_CONTENT_PACK_IMPORT_ENABLE: "true"
+      STROOM_JDBC_DRIVER_URL: "jdbc:mariadb://stroom-db:3306/stroom"
+      STROOM_JDBC_DRIVER_USERNAME: ${STROOM_DB_USER:-stroomuser}
+      STROOM_CLASSIFICATION: ${STROOM_CLASSIFICATION:-OFFICIAL}
+      JAVA_OPTS: ${STROOM_JAVA_OPTS:--Xms1g -Xmx3g}
+    volumes:
+      - stroom-lmdb:/stroom/lmdb
+      - stroom-logs:/stroom/logs
+      - stroom-output:/stroom/output
+      - stroom-reference:/stroom/reference_data
+      - stroom-volumes:/stroom/volumes
+    depends_on:
+      stroom-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8081/stroomAdmin/healthcheck >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+    networks:
+      - stroom-net
+
+  stroom-db:
+    image: ${STROOM_DB_IMAGE:-mariadb:10.11.9}
+    container_name: ${COMPOSE_PROJECT_NAME:-stroom}-stroom-db
+    restart: unless-stopped
+    user: "999:999"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      MARIADB_DATABASE: "stroom"
+      MARIADB_USER: ${STROOM_DB_USER:-stroomuser}
+      MARIADB_PASSWORD: ${STROOM_DB_PASSWORD:-stroom-local-dev}
+      MARIADB_ROOT_PASSWORD: ${STROOM_DB_ROOT_PASSWORD:-stroom-root-local-dev}
+    volumes:
+      - stroom-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    networks:
+      - stroom-net
+
+volumes:
+  stroom-lmdb:
+    driver: local
+  stroom-logs:
+    driver: local
+  stroom-output:
+    driver: local
+  stroom-reference:
+    driver: local
+  stroom-volumes:
+    driver: local
+  stroom-db-data:
+    driver: local
+
+networks:
+  stroom-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-stroom}_net

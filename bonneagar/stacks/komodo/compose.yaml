@@ -1,0 +1,113 @@
+# =============================================================================
+# KOMODO — Komodo v2 Outbound PKI GitOps Core
+# =============================================================================
+# Komodo Core (`2.1.2`, `:9120`, `GPL-3.0`) + FerretDB (`2.0.0`) + DocumentDB Postgres 17 orchestrating all 18 HMGCC stacks via Outbound PKI Periphery agents (zero static passkeys).
+# =============================================================================
+
+name: komodo
+
+services:
+  komodo-core:
+    image: ${KOMODO_CORE_IMAGE:-ghcr.io/moghtech/komodo-core:2.1.2}
+    container_name: ${COMPOSE_PROJECT_NAME:-komodo}-komodo-core
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${KOMODO_PORT:-9120}:9120"
+    environment:
+      KOMODO_DATABASE_ADDRESS: "komodo-ferretdb:27017"
+      KOMODO_HOST: ${KOMODO_PUBLIC_URL:-https://komodo.hmgcc.internal}
+      KOMODO_TITLE: "HMGCC Sovereign Enclave Orchestrator"
+    volumes:
+      - komodo-syncs:/syncs
+    depends_on:
+      komodo-ferretdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9120/version >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - komodo-net
+
+  komodo-ferretdb:
+    image: ${KOMODO_FERRETDB_IMAGE:-ghcr.io/ferretdb/ferretdb:2.0.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-komodo}-komodo-ferretdb
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      FERRETDB_POSTGRESQL_URL: "postgres://komodo@komodo-documentdb:5432/postgres"
+    depends_on:
+      komodo-documentdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8088/debug/livez >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - komodo-net
+
+  komodo-documentdb:
+    image: ${KOMODO_DOCUMENTDB_IMAGE:-ghcr.io/ferretdb/postgres-documentdb:17.2}
+    container_name: ${COMPOSE_PROJECT_NAME:-komodo}-komodo-documentdb
+    restart: unless-stopped
+    user: "70:70"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      POSTGRES_USER: "komodo"
+      POSTGRES_DB: "postgres"
+      POSTGRES_PASSWORD: ${KOMODO_DB_PASSWORD:-komodo-local-dev}
+    volumes:
+      - komodo-documentdb-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U komodo -d postgres >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - komodo-net
+
+volumes:
+  komodo-syncs:
+    driver: local
+  komodo-documentdb-data:
+    driver: local
+
+networks:
+  komodo-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-komodo}_net

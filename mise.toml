@@ -1,0 +1,144 @@
+# =============================================================================
+# HMGCC CO-CREATION SOVEREIGN ASSURANCE PLATFORM — MISE TOOLCHAIN & TASK DAG
+# =============================================================================
+# Domain-aligned task catalog covering:
+#   core, data, ml, agents, web, devops, poc:*, trl:*, lint:*, openspec:*, verify:all
+
+redactions = ["*_KEY", "*_TOKEN", "*_SECRET", "*_PASSWORD", "PGPASSWORD"]
+
+[tools]
+node = "22"
+python = "3.13"
+uv = "0.13.5"
+bun = "1.4.0"
+duckdb = "1.5.5"
+pulumi = "3.259.0"
+infisical = "0.43.125"
+
+[settings]
+experimental = true
+
+[env]
+_.python.venv = { path = ".venv", create = false }
+PYTHONPATH = ".:packages/model-registry/src:packages/dlt-common/src:packages/agui-bridge/src:packages/observability/src:packages/theming/src:packages/fleet/src:packages/oss-browser/src:packages/codeolas/src"
+HMGCC_OFFLINE_MODE = "true"
+USE_LOCAL_SCRAPES = "true"
+CLEARANCE_SCOPE = "internal"
+PROTECTIVE_MARKING = "UK OFFICIAL"
+HMGCC_ARTIFACTS_DIR = "{{config_root}}/../stedding/hmgcc_poc_artifacts"
+
+# -----------------------------------------------------------------------------
+# DOMAIN OMNIBUS TASKS
+# -----------------------------------------------------------------------------
+[tasks.core]
+description = "Core monorepo hygiene: Ruff lint, Códeolas catalog validation, skill validation, and pytest suite"
+depends = ["core:lint", "codeolas:validate", "core:test"]
+
+[tasks."core:lint"]
+description = "Run Ruff Python linter across standalone HMGCC packages and modules"
+run = "uv run --no-sync ruff check packages meaisinfhoghlaim agents dlt_sources cocoindex_flows orchestration motherduck scripts tests"
+
+[tasks."core:test"]
+description = "Run full standalone HMGCC pytest verification suite"
+run = "uv run --no-sync pytest tests packages -q"
+
+[tasks.data]
+description = "Validate 5-stage Data Engineering surface (DLT, BAML, CocoIndex 1.4, Dagster Definitions, OSINT license lint)"
+depends = ["lint:license", "lint:baml", "lint:cocoindex"]
+run = "uv run --no-sync python -c 'from orchestration.definitions import defs; print(\"Dagster definitions loaded:\", type(defs).__name__)'"
+
+[tasks.ml]
+description = "Run ML & Physics-Guided X-Ray / Wargaming Audio / OCR / Model Registry test suite"
+run = "uv run --no-sync pytest tests/meaisinfhoghlaim -q"
+
+[tasks.agents]
+description = "Run HMGCC Specialist Agent Fleet, ClearanceScope RBAC/HITL & GCHQ OSS integration tests"
+run = "uv run --no-sync pytest tests/data_and_agents -q"
+
+[tasks.web]
+description = "Verify UKIC ic-ui-theme, Hono AG-UI API, Vite Analyst Console & Marimo notebooks"
+run = """
+uv run --no-sync marimo check notebooks/00_hmgcc_control_panel.py
+uv run --no-sync marimo check notebooks/01_counterfeit_phone_xray_workbench.py
+uv run --no-sync marimo check notebooks/02_hmgcc_multi_challenge_atlas.py
+uv run --no-sync pytest tests/workbench_and_web -q
+"""
+
+[tasks.devops]
+description = "Validate all 18 Bonneagar 6-file GOLD_STANDARD & air-gapped sovereign enclave stacks"
+run = """
+bash scripts/devops/stack-doctor.sh --check-grammar
+bun run scripts/devops/hmgcc-stack-lint.ts
+uv run --no-sync python scripts/devops/remediate-sidecars.py --check
+uv run --no-sync python bonneagar/pangolin/preflight-blueprint.py
+"""
+
+# -----------------------------------------------------------------------------
+# HMGCC PROOF-OF-CONCEPT & GOVERNANCE GATES
+# -----------------------------------------------------------------------------
+[tasks."poc:demo"]
+description = "Execute deterministic offline PHOTON-TOPO X-Ray, Wargaming .odt & UKIC OSS handover demo"
+run = "uv run --no-sync python scripts/cli/run_hmgcc_poc_demo.py --output-dir \"${HMGCC_ARTIFACTS_DIR}\" --json"
+
+[tasks."poc:workbench"]
+description = "Launch interactive 5-tab UKIC ic-ui-kit Counterfeit Phone Finder Marimo analyst workbench"
+run = "uv run --no-sync marimo edit notebooks/01_counterfeit_phone_xray_workbench.py"
+
+[tasks."trl:assess"]
+description = "Validate UKRI/STFC Technology Readiness Level (TRL 1-9) & ADR-004 Option C evidence compliance"
+run = "uv run --no-sync python scripts/cli/trl_assess.py"
+
+[tasks."lint:license"]
+description = "Verify OSINT allowlist compliance and fail-closed deliverable_to_hmgcc dataset provenance firewall"
+run = "uv run --no-sync python scripts/cli/lint_license.py"
+
+[tasks."lint:baml"]
+description = "Validate BAML v0.226+ hardware forensics, challenge, TRL, wargaming & OSS schemas"
+run = """
+uv run --no-sync baml-cli check --from baml_src
+uv run --no-sync python scripts/cli/lint_baml_frontmatter.py
+"""
+
+[tasks."lint:cocoindex"]
+description = "Scan CocoIndex 1.4 flows for strict v1.4 API conformance"
+run = "uv run --no-sync python scripts/cli/cocoindex_api_scan.py"
+
+[tasks."codeolas:validate"]
+description = "Validate packages/codeolas/catalog/*.yaml upstream HMGCC/UKIC/AI/Infra source catalogs"
+run = "uv run --no-sync python -m hmgcc_platform.codeolas validate"
+
+[tasks."openspec:validate"]
+description = "Strictly validate all OpenSpec v2.3 HMGCC Co-Creation & Five Future Best Plans changes"
+run = """
+for d in openspec/changes/*/; do
+  id="$(basename "$d")"
+  echo "=== Validating OpenSpec change: $id ==="
+  openspec validate "$id" --strict
+done
+"""
+
+[tasks."pulumi:login:local"]
+description = "Configure Pulumi CLI to use self-hosted gitignored local file:// state backend"
+run = "bash scripts/devops/pulumi-backend.sh local"
+
+[tasks."pulumi:login:garage"]
+description = "Configure Pulumi CLI to use self-hosted Garage S3 s3://pulumi-state backend"
+run = "bash scripts/devops/pulumi-backend.sh garage"
+
+[tasks."airgap:bundle"]
+description = "Package zero-egress disconnected HMGCC sponsor handover bundle into stedding"
+run = "bash scripts/devops/package-airgap-bundle.sh"
+
+[tasks."verify:all"]
+description = "Omnibus end-to-end verification across code, data, ML, agents, web, stacks, and OpenSpec"
+depends = [
+  "core",
+  "data",
+  "ml",
+  "agents",
+  "web",
+  "devops",
+  "trl:assess",
+  "openspec:validate",
+  "poc:demo",
+]

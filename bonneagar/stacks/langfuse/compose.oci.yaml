@@ -1,0 +1,20 @@
+# =============================================================================
+# LANGFUSE — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  langfuse-web:
+    ports: !override
+      - "127.0.0.1:${LANGFUSE_PORT:-3001}:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - langfuse-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

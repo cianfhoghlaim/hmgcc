@@ -1,0 +1,85 @@
+{
+  "mcpServers": {
+    "cocoindex-code": {
+      "command": "uv",
+      "args": [
+        "tool",
+        "run",
+        "--from",
+        "cocoindex-code",
+        "ccc",
+        "mcp"
+      ]
+    },
+    "codeolas": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "hmgcc_platform.codeolas",
+        "mcp"
+      ]
+    },
+    "crawl4ai": {
+      "url": "http://127.0.0.1:11235/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CRAWL4AI_API_TOKEN}"
+      }
+    },
+    "infisical": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "@infisical/mcp"
+      ],
+      "env": {
+        "INFISICAL_UNIVERSAL_AUTH_CLIENT_ID": "${INFISICAL_CLIENT_ID}",
+        "INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET": "${INFISICAL_SECRET}",
+        "INFISICAL_HOST_URL": "http://localhost:8081",
+        "INFISICAL_PROJECT_ID": "${INFISICAL_PROJECT_ID}"
+      }
+    },
+    "motherduck": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-motherduck",
+        "--db-path",
+        ":memory:",
+        "--read-write",
+        "--allow-switch-databases"
+      ],
+      "env": {
+        "MOTHERDUCK_TOKEN": "${MOTHERDUCK_TOKEN}"
+      }
+    },
+    "chrome": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp"
+      ]
+    },
+    "chrome-cdp": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp",
+        "--browserUrl=http://127.0.0.1:9222"
+      ]
+    },
+    "langfuse": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "@langfuse/mcp"
+      ],
+      "env": {
+        "LANGFUSE_PUBLIC_KEY": "${LANGFUSE_PUBLIC_KEY}",
+        "LANGFUSE_SECRET_KEY": "${LANGFUSE_SECRET_KEY}",
+        "LANGFUSE_HOST": "http://localhost:3000"
+      }
+    }
+  }
+}

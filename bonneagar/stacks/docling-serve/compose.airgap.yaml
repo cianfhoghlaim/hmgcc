@@ -1,0 +1,18 @@
+# =============================================================================
+# DOCLING-SERVE — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  docling-serve:
+    ports: !override
+      - "127.0.0.1:${DOCLING_PORT:-5001}:5001"
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  docling-serve-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-docling-serve}_airgap_net

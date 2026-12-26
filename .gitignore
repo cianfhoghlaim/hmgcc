@@ -1,0 +1,148 @@
+# =============================================================================
+# HMGCC CO-CREATION SOVEREIGN HARDWARE & OSINT ASSURANCE PLATFORM - GITIGNORE
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# AIR-GAPPED STEDDING & CORPUS SYMLINKS (ZERO RAW STEDDING FILES EVER TRACKED)
+# -----------------------------------------------------------------------------
+stedding
+stedding/
+stedding/**
+hmgcc_corpus_raw
+hmgcc_corpus_raw/
+hmgcc_corpus_raw/**
+
+# -----------------------------------------------------------------------------
+# ENVIRONMENT & SECRETS (INFISICAL + LOCKET ONLY)
+# -----------------------------------------------------------------------------
+.env
+.env.*
+*.env.local
+!.env.example
+!.env.template
+!.infisical.env
+infisical_secret
+.env.lock
+.env.lock.pid
+.vaultpass
+**/ansible/.env
+*.pem
+*.key
+id_*
+!id_*.pub
+
+# -----------------------------------------------------------------------------
+# WEIGHTS, LAKEHOUSE, VECTOR & GRAPH DATA CACHES
+# -----------------------------------------------------------------------------
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+!**/models/.gitkeep
+*.duckdb*
+ducklake.files/
+*.lance
+*.lance/
+*.lancedb/
+.lancedb/
+pipeline_data/
+.dlt/secrets.toml
+.dlt
+/data/
+!**/data/.gitkeep
+
+# -----------------------------------------------------------------------------
+# PYTHON
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+env/
+
+# -----------------------------------------------------------------------------
+# DAGSTER / MARIMO / BAML GENERATED CACHES
+# -----------------------------------------------------------------------------
+.dagster/
+.tmp_dagster_home_*/
+.tmp_dagster_home_*
+*.marimo/
+.ipynb_checkpoints/
+.baml_events/
+baml_client_tests/
+
+# -----------------------------------------------------------------------------
+# NODE.JS / TYPESCRIPT / BUN / TURBO
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+.turbo/
+
+# -----------------------------------------------------------------------------
+# RUST
+# -----------------------------------------------------------------------------
+target/
+**/*.rs.bk
+
+# -----------------------------------------------------------------------------
+# AGENT & IDE LOCAL STATE
+# -----------------------------------------------------------------------------
+.gemini/*
+!.gemini/mcp_config.template.json
+.cocoindex_code/*
+!.cocoindex_code/settings.yml
+!.cocoindex_code/guides.yml
+.antigravitycli/
+/.claude/
+/.claudeignore
+/.mcp.json
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+*.sublime-*
+.project
+.settings/
+.local
+.audit.local.md
+
+# -----------------------------------------------------------------------------
+# INFRASTRUCTURE / DOCKER RUNTIME VOLUMES & LOGS
+# -----------------------------------------------------------------------------
+*.log
+logs/
+!**/logs/.gitkeep
+**/letsencrypt/acme*.json
+!**/letsencrypt/.gitkeep
+**/postgres-data/
+**/redis-data/
+**/traefik/logs/*.log

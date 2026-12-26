@@ -1,0 +1,13 @@
+# =============================================================================
+# PANGOLIN — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  pangolin:
+    labels:
+      - "pangolin.private-resources.pangolin.name=Fossorial Pangolin EE 1.28.3 WireGuard ZTNA & Pocket ID OIDC"
+      - "pangolin.private-resources.pangolin.mode=http"
+      - "pangolin.private-resources.pangolin.full-domain=pangolin.hmgcc.internal"
+      - "pangolin.private-resources.pangolin.destination-port=3002"
+      - "pangolin.private-resources.pangolin.protocol=http"
+      - "pangolin.private-resources.pangolin.roles[0]=Member"

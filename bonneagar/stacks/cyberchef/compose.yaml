@@ -1,0 +1,46 @@
+# =============================================================================
+# CYBERCHEF — GCHQ CyberChef Offline Payload Inspection Workstation
+# =============================================================================
+# GCHQ CyberChef (`Apache-2.0`) static offline recipe workstation (`10.19.4`) for deterministic TLV, VESA EDID, USB descriptor, base64/hex, and Shannon entropy inspection.
+# =============================================================================
+
+name: cyberchef
+
+services:
+  cyberchef:
+    image: ${CYBERCHEF_IMAGE:-ghcr.io/gchq/cyberchef:10.19.4}
+    container_name: ${COMPOSE_PROJECT_NAME:-cyberchef}
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:rw,noexec,nosuid,size=64m
+      - /var/run:rw,noexec,nosuid,size=16m
+      - /tmp:rw,noexec,nosuid,size=32m
+    ports:
+      - "127.0.0.1:${CYBERCHEF_PORT:-8440}:8080"
+    environment:
+      CYBERCHEF_OFFLINE_ONLY: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - cyberchef-net
+
+networks:
+  cyberchef-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-cyberchef}_net

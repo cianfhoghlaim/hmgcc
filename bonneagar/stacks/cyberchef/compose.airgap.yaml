@@ -1,0 +1,18 @@
+# =============================================================================
+# CYBERCHEF — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  cyberchef:
+    ports: !override
+      - "127.0.0.1:${CYBERCHEF_PORT:-8440}:8080"
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  cyberchef-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-cyberchef}_airgap_net

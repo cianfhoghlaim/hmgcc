@@ -1,0 +1,13 @@
+# =============================================================================
+# KOMODO — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  komodo-core:
+    labels:
+      - "pangolin.private-resources.komodo.name=Komodo v2 Outbound PKI GitOps Core"
+      - "pangolin.private-resources.komodo.mode=http"
+      - "pangolin.private-resources.komodo.full-domain=komodo.hmgcc.internal"
+      - "pangolin.private-resources.komodo.destination-port=9120"
+      - "pangolin.private-resources.komodo.protocol=http"
+      - "pangolin.private-resources.komodo.roles[0]=Member"

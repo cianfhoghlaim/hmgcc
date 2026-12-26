@@ -1,0 +1,13 @@
+# =============================================================================
+# LITELLM — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  litellm:
+    labels:
+      - "pangolin.private-resources.litellm.name=LiteLLM Sovereign 3-Tier Model Router"
+      - "pangolin.private-resources.litellm.mode=http"
+      - "pangolin.private-resources.litellm.full-domain=litellm.hmgcc.internal"
+      - "pangolin.private-resources.litellm.destination-port=4000"
+      - "pangolin.private-resources.litellm.protocol=http"
+      - "pangolin.private-resources.litellm.roles[0]=Member"

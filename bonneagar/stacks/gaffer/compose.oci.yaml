@@ -1,0 +1,20 @@
+# =============================================================================
+# GAFFER — Mode A Sovereign OCI Enclave Overlay (`newt_default`)
+# =============================================================================
+services:
+  gaffer:
+    ports: !override
+      - "127.0.0.1:${GAFFER_PORT:-8082}:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 384M
+    networks:
+      - gaffer-net
+      - newt_default
+
+networks:
+  newt_default:
+    external: true

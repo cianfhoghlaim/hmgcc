@@ -1,0 +1,48 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalEnv": [
+    "NODE_ENV",
+    "CI",
+    "PORT",
+    "HMGCC_ENV",
+    "HMGCC_BASE_DOMAIN",
+    "HMGCC_OFFLINE_MODE",
+    "CLEARANCE_SCOPE",
+    "PROTECTIVE_MARKING",
+    "UNSLOTH_BASE_URL",
+    "LITELLM_URL",
+    "HMGCC_WEB_PORT",
+    "HMGCC_API_PORT",
+    "VITE_API_URL"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".output/**", "build/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "lint": {
+      "outputs": []
+    },
+    "format": {
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/**"]
+    },
+    "clean": {
+      "cache": false
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "doctor": {
+      "cache": false
+    }
+  }
+}

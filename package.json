@@ -1,0 +1,50 @@
+{
+  "name": "hmgcc-cocreation-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "HMGCC Co-Creation Sovereign Hardware Forensics, X-Ray Verification, Wargaming Audio, Grounded Analyst Workstation & Air-Gapped Bonneagar Enclave Monorepo (bun + uv + turbo + mise).",
+  "packageManager": "bun@1.4.0",
+  "engines": {
+    "bun": ">=1.4",
+    "node": ">=22"
+  },
+  "workspaces": [
+    "web/packages/*",
+    "web/hono-api",
+    "web/apps/*",
+    "bonneagar/iac"
+  ],
+  "scripts": {
+    "setup": "mise install && bun install && uv sync",
+    "build": "bunx turbo run build",
+    "dev": "bunx turbo run dev --concurrency=12",
+    "dev:console": "bunx turbo run dev --filter=@hmgcc/console",
+    "dev:api": "bunx turbo run dev --filter=@hmgcc/hono-api",
+    "typecheck": "bunx turbo run typecheck",
+    "lint": "bunx @biomejs/biome check web bonneagar/iac",
+    "format": "bunx @biomejs/biome format --write web bonneagar/iac",
+    "test": "mise run core:test",
+    "poc:demo": "mise run poc:demo",
+    "poc:workbench": "mise run poc:workbench",
+    "trl:assess": "mise run trl:assess",
+    "lint:license": "mise run lint:license",
+    "lint:baml": "mise run lint:baml",
+    "validate-stacks": "bash scripts/devops/stack-doctor.sh --check-grammar",
+    "openspec:validate": "mise run openspec:validate",
+    "verify:all": "mise run verify:all",
+    "clean": "bunx turbo run clean && rm -rf node_modules .turbo **/__pycache__"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@getpaseo/cli": "^0.20.1",
+    "@types/bun": "^1.3.0",
+    "turbo": "^2.11.14",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@infisical/sdk": "^5.0.2",
+    "dotenv": "^17.2.0",
+    "komodo_client": "^2.1.1"
+  }
+}

@@ -1,0 +1,170 @@
+# =============================================================================
+# PANGOLIN — Fossorial Pangolin EE 1.28.3 WireGuard ZTNA & Pocket ID OIDC
+# =============================================================================
+# Identity-aware WireGuard ZTNA control plane (`fosrl/pangolin:ee-1.28.3` + `gerbil:1.6.1` + `traefik:v3.7.16` + `pocket-id:v3.0.0` passkey OIDC) providing outbound-only Site tunnels.
+# =============================================================================
+
+name: pangolin
+
+services:
+  pangolin:
+    image: ${PANGOLIN_IMAGE:-fosrl/pangolin:ee-1.28.3}
+    container_name: ${COMPOSE_PROJECT_NAME:-pangolin}
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${PANGOLIN_PORT:-3002}:3002"
+    environment:
+      PANGOLIN_ORG_ID: "hmgcc"
+    volumes:
+      - pangolin-config:/app/config
+    depends_on:
+      pangolin-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3002/api/v1/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - pangolin-net
+
+  gerbil:
+    image: ${GERBIL_IMAGE:-fosrl/gerbil:1.6.1}
+    container_name: ${COMPOSE_PROJECT_NAME:-pangolin}-gerbil
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - pangolin-config:/var/config
+    depends_on:
+      pangolin:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3003/health >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - pangolin-net
+
+  traefik:
+    image: ${TRAEFIK_IMAGE:-traefik:v3.7.16}
+    container_name: ${COMPOSE_PROJECT_NAME:-pangolin}-traefik
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    command:
+      - "--ping=true"
+    depends_on:
+      pangolin:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "traefik healthcheck --ping >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - pangolin-net
+
+  pocket-id:
+    image: ${POCKET_ID_IMAGE:-ghcr.io/pocket-id/pocket-id:v3.0.0}
+    container_name: ${COMPOSE_PROJECT_NAME:-pangolin}-pocket-id
+    restart: unless-stopped
+    user: "65532:65532"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${POCKET_ID_PORT:-1411}:1411"
+    volumes:
+      - pocket-id-data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:1411/healthz >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    networks:
+      - pangolin-net
+
+  pangolin-postgres:
+    image: ${PANGOLIN_PG_IMAGE:-postgres:17.11-alpine3.21}
+    container_name: ${COMPOSE_PROJECT_NAME:-pangolin}-pangolin-postgres
+    restart: unless-stopped
+    user: "70:70"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      POSTGRES_USER: "pangolin"
+      POSTGRES_DB: "pangolin"
+      POSTGRES_PASSWORD: ${PANGOLIN_PG_PASSWORD:-pangolin-local-dev}
+    volumes:
+      - pangolin-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pangolin -d pangolin >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - pangolin-net
+
+volumes:
+  pangolin-config:
+    driver: local
+  pocket-id-data:
+    driver: local
+  pangolin-pgdata:
+    driver: local
+
+networks:
+  pangolin-net:
+    driver: bridge
+    name: ${COMPOSE_PROJECT_NAME:-pangolin}_net

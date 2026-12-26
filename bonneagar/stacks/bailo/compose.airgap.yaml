@@ -1,0 +1,28 @@
+# =============================================================================
+# BAILO — Mode B: 100% Air-Gapped Offline Wired Enclave Overlay
+# =============================================================================
+# Enforces `internal: true` zero-egress Docker bridge + wired loopback only.
+
+services:
+  bailo:
+    ports: !override
+      - "127.0.0.1:${BAILO_PORT:-8080}:8080"
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  bailo-mongo:
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+  bailo-redis:
+    environment:
+      OTEL_SDK_DISABLED: "true"
+      HF_HUB_OFFLINE: "1"
+
+networks:
+  bailo-net:
+    driver: bridge
+    internal: true
+    name: ${COMPOSE_PROJECT_NAME:-bailo}_airgap_net

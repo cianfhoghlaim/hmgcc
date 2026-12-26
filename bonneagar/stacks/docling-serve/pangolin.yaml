@@ -1,0 +1,13 @@
+# =============================================================================
+# DOCLING-SERVE — Pangolin Private Resource Discovery Labels
+# =============================================================================
+
+services:
+  docling-serve:
+    labels:
+      - "pangolin.private-resources.docling-serve.name=Docling Offline Multimodal PDF & Schematic OCR Server"
+      - "pangolin.private-resources.docling-serve.mode=http"
+      - "pangolin.private-resources.docling-serve.full-domain=docling.hmgcc.internal"
+      - "pangolin.private-resources.docling-serve.destination-port=5001"
+      - "pangolin.private-resources.docling-serve.protocol=http"
+      - "pangolin.private-resources.docling-serve.roles[0]=Member"

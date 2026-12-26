@@ -1,0 +1,50 @@
+# Códeolas catalog — UK & British Isles Defence, Cyber & Security Publications.
+
+- id: security.hmgcc.govuk
+  kind: blog_feed
+  domain: policing_security
+  sruth_vertical: hmgcc
+  title: HMGCC Official Publications & Co-Creation Announcements (GOV.UK Atom)
+  locator: "https://www.gov.uk/search/news-and-communications.atom?keywords=HMGCC"
+  max_posts: 12
+  tags: [hmgcc, co-creation, hardware-forensics, uk, security]
+  notes: Official GOV.UK Atom feed for HMGCC and Co-Creation innovation challenges.
+
+- id: security.dstl.govuk
+  kind: blog_feed
+  domain: policing_security
+  sruth_vertical: hmgcc
+  title: Dstl (Defence Science and Technology Laboratory) Official Announcements
+  locator: "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=defence-science-and-technology-laboratory"
+  max_posts: 12
+  tags: [dstl, mod, defence, co-creation, uk]
+  notes: Official GOV.UK Atom feed for Dstl science, hardware assurance, and Co-Creation calls.
+
+- id: security.ncsc.advisories
+  kind: docs_site
+  domain: policing_security
+  sruth_vertical: hmgcc
+  title: UK NCSC Reports & Advisories
+  locator: "https://www.ncsc.gov.uk/section/keep-up-to-date/ncsc-news"
+  licence: OGL-UK-3.0
+  tags: [ncsc, cyber-security, supply-chain, uk]
+
+- id: policing.psni
+  kind: blog_feed
+  domain: policing_security
+  sruth_vertical: hmgcc
+  title: Police Service of Northern Ireland (PSNI) Latest News & Statistics
+  locator: "https://www.psni.police.uk/latest-news"
+  url_prefix: "/latest-news/"
+  max_posts: 12
+  tags: [psni, northern-ireland, policing, statistics]
+
+- id: policing.garda
+  kind: blog_feed
+  domain: policing_security
+  sruth_vertical: hmgcc
+  title: An Garda Síochána Official Press Releases & Publications
+  locator: "https://www.garda.ie/en/about-us/our-departments/office-of-corporate-communications/press-releases/"
+  url_prefix: "/press-releases/"
+  max_posts: 12
+  tags: [garda, ireland, policing, publications]
