@@ -53,9 +53,10 @@ def resolve_storage_mode(*, airgapped: bool | None = None) -> DuckLakeStorageMod
     return DuckLakeStorageMode.LOCAL_DUCKDB
 
 
-def connect_analytical_duckdb(database_path: str = ":memory:") -> duckdb.DuckDBPyConnection:
+def connect_analytical_duckdb(database_path: str | None = None) -> duckdb.DuckDBPyConnection:
     """Open an offline-safe analytical DuckDB connection (never dials MotherDuck in air-gap mode)."""
-    return duckdb.connect(database_path)
+    resolved = database_path or os.getenv("HMGCC_DUCKDB_PATH") or ":memory:"
+    return duckdb.connect(resolved)
 
 
 def execute_all_hmgcc_dives(conn: duckdb.DuckDBPyConnection | None = None) -> dict[str, Any]:

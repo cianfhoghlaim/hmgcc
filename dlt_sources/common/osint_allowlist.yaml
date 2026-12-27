@@ -106,3 +106,27 @@ entries:
     body: Garage S3 In-Enclave Object Storage
     jurisdiction: uk
     source_url: http://lakehouse-garage:3900
+  - category: royalty_free_xray_dataset
+    body: UCL COMPASS-XP Dual-Energy X-Ray Dataset (Zenodo 2654887, CC-BY-4.0)
+    jurisdiction: uk
+    source_url: https://zenodo.org/records/2654887
+  - category: royalty_free_xray_dataset
+    body: Zenodo 21700 Li-Ion Battery EDDT Tomography (Zenodo 23320488, Open Access)
+    jurisdiction: uk
+    source_url: https://zenodo.org/records/23320488
+  - category: royalty_free_xray_dataset
+    body: Zenodo REST API for Permissive CC-BY-4.0 X-Ray Calibration Archives
+    jurisdiction: uk
+    source_url: https://zenodo.org/api/records/
+  - category: open_ecad_hardware_priors
+    body: Fairphone Official Open Circularity Schematics Archive
+    jurisdiction: uk
+    source_url: https://www.fairphone.com/
+  - category: open_ecad_hardware_priors
+    body: Apple Official Accessory Design Guidelines Dimensional Drawings
+    jurisdiction: uk
+    source_url: https://developer.apple.com/accessories/
+  - category: open_ecad_hardware_priors
+    body: US FCC OET Equipment Authorization Post-180d Internal Photo Disclosures (KDB 726920)
+    jurisdiction: uk
+    source_url: https://apps.fcc.gov/oetcf/eas/reports/GenericSearch.cfm

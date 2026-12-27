@@ -19,13 +19,62 @@ infisical = "0.43.125"
 experimental = true
 
 [env]
-_.python.venv = { path = ".venv", create = false }
+_.python.venv = { path = ".venv", create = true }
 PYTHONPATH = ".:packages/model-registry/src:packages/dlt-common/src:packages/agui-bridge/src:packages/observability/src:packages/theming/src:packages/fleet/src:packages/oss-browser/src:packages/codeolas/src"
 HMGCC_OFFLINE_MODE = "true"
 USE_LOCAL_SCRAPES = "true"
 CLEARANCE_SCOPE = "internal"
 PROTECTIVE_MARKING = "UK OFFICIAL"
 HMGCC_ARTIFACTS_DIR = "{{config_root}}/../stedding/hmgcc_poc_artifacts"
+HMGCC_DATASETS_DIR = "{{config_root}}/../stedding/hmgcc_datasets"
+HMGCC_LAKEHOUSE_DIR = "{{config_root}}/../stedding/hmgcc_lakehouse"
+HMGCC_DUCKDB_PATH = "{{config_root}}/../stedding/hmgcc_lakehouse/hmgcc.duckdb"
+HMGCC_LANCEDB_DIR = "{{config_root}}/../stedding/hmgcc_lakehouse/lancedb"
+HMGCC_API_PORT = "8788"
+HMGCC_PY_API_PORT = "8789"
+
+# -----------------------------------------------------------------------------
+# CAPABILITY-GATED PRE-BID DEMO LIFECYCLE TASKS (STAGES 0-5)
+# -----------------------------------------------------------------------------
+[tasks.bootstrap]
+description = "Stage 0: Bootstrap standalone .venv, bun node_modules, BAML client codegen, and stedding directories"
+run = """
+uv sync
+bun install
+uv run --no-sync baml-cli generate --from baml_src
+uv run --no-sync python scripts/cli/bootstrap_dev_env.py --strict
+"""
+
+[tasks."data:fetch"]
+description = "Stage 1: Fetch curated royalty-free real X-ray calibration datasets & 14-model OEM CAD priors into stedding"
+run = "uv run --no-sync python scripts/cli/fetch_royalty_free_datasets.py --profile curated"
+
+[tasks."data:hydrate"]
+description = "Stage 2: Hydrate persisted DuckDB + LanceDB multimodal lakehouse in stedding/hmgcc_lakehouse"
+run = "uv run --no-sync python scripts/cli/hydrate_lakehouse.py --verify"
+
+[tasks."eval:holdout"]
+description = "Stage 3: Run independent blind Sim2Real & clutter holdout evaluation + 15th-model zero-code onboarding test"
+run = "uv run --no-sync python scripts/cli/run_holdout_evaluation.py --assert-gates"
+
+[tasks."bid:export-pdfs"]
+description = "Export page-count-verified Stage 1 1-page A4, 1-slide 16:9, and Excluded Capability Profile PDFs into stedding"
+run = "uv run --no-sync python scripts/cli/export_stage1_submission_pack.py"
+
+[tasks."demo:up"]
+description = "Stage 4: Launch live Python FastAPI (:8789), Hono AG-UI (:8788), and Vite UKIC Console (:3088)"
+run = """
+echo "Starting HMGCC Counterfeit Phone Finder Live Demo Stack..."
+echo "  Python Inference Worker : http://127.0.0.1:8789/health"
+echo "  Hono AG-UI SSE Gateway  : http://127.0.0.1:8788/api/health"
+echo "  UKIC React Console      : http://127.0.0.1:3088"
+echo "  (Optional Marimo UI)    : mise run poc:workbench"
+trap 'kill 0' EXIT
+uv run --no-sync uvicorn meaisinfhoghlaim.hmgcc_poc.server:app --host 127.0.0.1 --port 8789 &
+bun run --cwd web/hono-api start &
+bun run --cwd web/apps/hmgcc-console dev &
+wait
+"""
 
 # -----------------------------------------------------------------------------
 # DOMAIN OMNIBUS TASKS

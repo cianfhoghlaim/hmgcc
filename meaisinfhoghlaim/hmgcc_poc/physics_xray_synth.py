@@ -731,6 +731,74 @@ def unregister_phone_template(model_id: str) -> None:
     _PHONE_TEMPLATE_REGISTRY.pop(model_id, None)
 
 
+def load_phone_template_from_spec(spec_source: Path | str | dict[str, Any]) -> PhoneECADTemplate:
+    """Load and register a declarative JSON phone ECAD spec without modifying code (Essential #6)."""
+    if isinstance(spec_source, dict):
+        payload = spec_source
+    else:
+        payload = json.loads(Path(spec_source).read_text(encoding="utf-8"))
+    template = PhoneECADTemplate.model_validate(payload)
+    return register_phone_template(template)
+
+
+def calibrate_with_real_xray_clutter(
+    scan: SyntheticXRayScan,
+    clutter_tile: np.ndarray,
+    *,
+    clutter_strength: float = 0.28,
+    z_clutter: float = 9.2,
+    seed: int = 0,
+) -> SyntheticXRayScan:
+    """Composite a real calibrated parcel clutter tile onto a dual-energy scan for Sim2Real testing."""
+    rng = np.random.default_rng(seed)
+    h, w = scan.optical_density_low.shape
+    tile = np.asarray(clutter_tile, dtype=np.float32)
+    if tile.ndim == 3:
+        tile = tile.mean(axis=2)
+    if tile.max() > 1.0:
+        tile = tile / 255.0
+    if tile.shape != (h, w):
+        pil_resized = Image.fromarray(np.round(np.clip(tile, 0.0, 1.0) * 255.0).astype(np.uint8)).resize(
+            (w, h), Image.Resampling.BILINEAR
+        )
+        tile = np.asarray(pil_resized, dtype=np.float32) / 255.0
+
+    # Random flip & subtle shift of benign parcel clutter
+    if rng.random() > 0.5:
+        tile = np.fliplr(tile)
+    if rng.random() > 0.5:
+        tile = np.flipud(tile)
+
+    clutter_od_low = tile * float(clutter_strength)
+    clutter_od_high = clutter_od_low * float(0.62 if z_clutter < 12.0 else 0.78)
+
+    od_low_new = (scan.optical_density_low + clutter_od_low).astype(np.float32)
+    od_high_new = (scan.optical_density_high + clutter_od_high).astype(np.float32)
+    trans_low_new = np.clip(np.exp(-od_low_new), 1e-4, 1.0).astype(np.float32)
+    trans_high_new = np.clip(np.exp(-od_high_new), 1e-4, 1.0).astype(np.float32)
+    z_map_new = estimate_z_effective_from_dual_energy(od_low_new, od_high_new)
+
+    return SyntheticXRayScan(
+        scan_id=f"{scan.scan_id}_cluttered",
+        model_id=scan.model_id,
+        declared_model_id=scan.declared_model_id,
+        manufacturer=scan.manufacturer,
+        segment=scan.segment,
+        low_energy_transmission=trans_low_new,
+        high_energy_transmission=trans_high_new,
+        optical_density_low=od_low_new,
+        optical_density_high=od_high_new,
+        z_effective_map=z_map_new,
+        components=scan.components,
+        adjacency_edges=scan.adjacency_edges,
+        provenance=scan.provenance,
+        applied_pose_shift_px=scan.applied_pose_shift_px,
+        applied_rotation_deg=scan.applied_rotation_deg,
+        ground_truth_mutations=scan.ground_truth_mutations,
+        ground_truth_mask=scan.ground_truth_mask,
+    )
+
+
 # -----------------------------------------------------------------------------
 # Component Spatial Thickness Mask Renderer & Dual-Energy Scan Synthesizer
 # -----------------------------------------------------------------------------
@@ -1073,12 +1141,8 @@ def save_xray_image(
     return dest_path
 
 
-def load_xray_image(source: Path | str) -> np.ndarray:
-    """Load an X-ray scan from `DCS`, `HIF`, `JPEG`, `TIFF`, `BMP`, or `PNG` into float32 `[0, 1]`."""
-    src_path = Path(source)
-    raw = src_path.read_bytes()
-
-    # Check NEMA DICOS 128-byte preamble + `DICM` magic
+def load_xray_image_bytes(raw: bytes) -> tuple[np.ndarray, DicosEnvelopeMetadata | None, np.ndarray | None]:
+    """Decode raw bytes (`DCS`, `HIF`, `JPEG`, `TIFF`, `BMP`, `PNG`) into `(float32_img, dicos_meta, z_plane)`."""
     if len(raw) >= 148 and raw[128:132] == _DICOS_MAGIC and raw[132:140] == _DICOS_ENV_TAG:
         meta_len, pixel_len = struct.unpack("<II", raw[140:148])
         meta = DicosEnvelopeMetadata.model_validate(
@@ -1088,17 +1152,30 @@ def load_xray_image(source: Path | str) -> np.ndarray:
         u16 = np.frombuffer(raw[pix_start : pix_start + pixel_len], dtype="<u2").reshape(
             (meta.rows, meta.columns)
         )
-        return (u16.astype(np.float32) / 65535.0).astype(np.float32)
+        z_plane: np.ndarray | None = None
+        if meta.has_z_effective_plane:
+            z_start = pix_start + pixel_len
+            z_bytes = meta.rows * meta.columns * 4
+            if len(raw) >= z_start + z_bytes:
+                z_plane = np.frombuffer(raw[z_start : z_start + z_bytes], dtype="<f4").reshape(
+                    (meta.rows, meta.columns)
+                ).copy()
+        return (u16.astype(np.float32) / 65535.0).astype(np.float32), meta, z_plane
 
-    # Check ISO-BMFF `ftyp` box (`mif1` / `heic` / `hif1`)
     if len(raw) >= 16 and raw[4:8] == b"ftyp":
         marker_idx = raw.find(_HIF_PAYLOAD_MAGIC)
         if marker_idx >= 0:
             png_bytes = raw[marker_idx + len(_HIF_PAYLOAD_MAGIC) :]
             with Image.open(io.BytesIO(png_bytes)) as img:
                 gray = img.convert("L")
-                return (np.asarray(gray, dtype=np.float32) / 255.0).astype(np.float32)
+                return (np.asarray(gray, dtype=np.float32) / 255.0).astype(np.float32), None, None
 
     with Image.open(io.BytesIO(raw)) as img:
         gray = img.convert("L")
-        return (np.asarray(gray, dtype=np.float32) / 255.0).astype(np.float32)
+        return (np.asarray(gray, dtype=np.float32) / 255.0).astype(np.float32), None, None
+
+
+def load_xray_image(source: Path | str) -> np.ndarray:
+    """Load an X-ray scan from `DCS`, `HIF`, `JPEG`, `TIFF`, `BMP`, or `PNG` into float32 `[0, 1]`."""
+    arr, _, _ = load_xray_image_bytes(Path(source).read_bytes())
+    return arr

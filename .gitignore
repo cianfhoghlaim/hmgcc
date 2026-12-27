@@ -93,7 +93,9 @@ env/
 *.marimo/
 .ipynb_checkpoints/
 .baml_events/
+baml_client/
 baml_client_tests/
+web/packages/baml-types/
 
 # -----------------------------------------------------------------------------
 # NODE.JS / TYPESCRIPT / BUN / TURBO

@@ -40,6 +40,8 @@ from .physics_xray_synth import (
     estimate_z_effective_from_dual_energy,
     get_phone_template,
     list_phone_templates,
+    load_xray_image_bytes,
+    make_synthetic_royalty_free_provenance,
     synthesize_xray_scan,
 )
 
@@ -271,7 +273,7 @@ class MacroTopologicalVerifier:
             entry = self._get_golden_entry(tmpl)
             diff = np.abs(query_sig - entry.macro_signature)
             robust_dist = float(np.mean(np.minimum(diff, 0.18)))
-            raw_scores[tmpl.model_id] = -robust_dist * 38.0
+            raw_scores[tmpl.model_id] = -robust_dist * 240.0
 
         max_logit = max(raw_scores.values())
         exp_scores = {k: float(np.exp(v - max_logit)) for k, v in raw_scores.items()}
@@ -291,18 +293,32 @@ class MacroTopologicalVerifier:
         """Compute signed dual-energy optical density residual, Z_eff residual, and saliency map."""
         od_cmp = _regularize_od_for_comparison(reg_od_low)
         od_h_cmp = _regularize_od_for_comparison(reg_od_high)
-        od_noise_guard = 0.11
-        od_high_noise_guard = 0.065
+
+        # Estimate diffuse parcel-clutter pedestal outside the golden handset silhouette
+        bg_mask = golden_entry.scan.optical_density_high < 0.015
+        if np.any(bg_mask):
+            clutter_floor_l = float(np.clip(np.median(od_cmp[bg_mask]), 0.0, 0.35))
+            clutter_floor_h = float(np.clip(np.median(od_h_cmp[bg_mask]), 0.0, 0.25))
+            clutter_p95_l = float(np.clip(np.percentile(od_cmp[bg_mask], 95), 0.0, 0.45))
+            clutter_p95_h = float(np.clip(np.percentile(od_h_cmp[bg_mask], 95), 0.0, 0.30))
+        else:
+            clutter_floor_l = clutter_floor_h = clutter_p95_l = clutter_p95_h = 0.0
+
+        od_cmp_debiased = np.maximum(0.0, od_cmp - clutter_floor_l).astype(np.float32)
+        od_h_cmp_debiased = np.maximum(0.0, od_h_cmp - clutter_floor_h).astype(np.float32)
+
+        od_noise_guard = 0.11 + max(0.0, clutter_p95_l - clutter_floor_l) * 1.35
+        od_high_noise_guard = 0.065 + max(0.0, clutter_p95_h - clutter_floor_h) * 1.45
         z_noise_guard = 5.0
 
-        pos_od_l = np.maximum(0.0, od_cmp - (golden_entry.od_low_dilated + od_noise_guard))
-        neg_od_l = np.maximum(0.0, (golden_entry.od_low_eroded - od_noise_guard) - od_cmp)
+        pos_od_l = np.maximum(0.0, od_cmp_debiased - (golden_entry.od_low_dilated + od_noise_guard))
+        neg_od_l = np.maximum(0.0, (golden_entry.od_low_eroded - od_noise_guard) - od_cmp_debiased)
 
         pos_od_h = np.maximum(
-            0.0, od_h_cmp - (golden_entry.od_high_dilated + od_high_noise_guard)
+            0.0, od_h_cmp_debiased - (golden_entry.od_high_dilated + od_high_noise_guard)
         )
         neg_od_h = np.maximum(
-            0.0, (golden_entry.od_high_eroded - od_high_noise_guard) - od_h_cmp
+            0.0, (golden_entry.od_high_eroded - od_high_noise_guard) - od_h_cmp_debiased
         )
 
         pos_od = np.maximum(pos_od_l, 2.2 * pos_od_h)
@@ -310,7 +326,7 @@ class MacroTopologicalVerifier:
         signed_od_res = (pos_od - neg_od).astype(np.float32)
 
         unsaturated = (
-            (od_cmp < (_MAX_UNSATURATED_OD_LOW - 0.15))
+            (od_cmp_debiased < (_MAX_UNSATURATED_OD_LOW - 0.15))
             & (golden_entry.od_low_dilated < (_MAX_UNSATURATED_OD_LOW - 0.15))
         ).astype(np.float32)
         pos_z = np.maximum(0.0, reg_z_map - (golden_entry.z_dilated + z_noise_guard)) * unsaturated
@@ -321,6 +337,9 @@ class MacroTopologicalVerifier:
         h, w = reg_od_low.shape
         valid_interior = np.zeros((h, w), dtype=bool)
         valid_interior[17 : h - 17, 16 : w - 16] = True
+        # Restrict anomaly detection to the registered handset chassis footprint (ignore external parcel clutter)
+        chassis_roi = ndimage.binary_dilation(golden_entry.scan.optical_density_high >= 0.015, iterations=3)
+        valid_interior = valid_interior & chassis_roi
 
         saliency = (
             np.abs(signed_od_res) / 0.30 + (np.abs(signed_z_res) / 25.0) * 0.65
@@ -725,6 +744,142 @@ class MacroTopologicalVerifier:
             annotated_overlay_rgb=overlay_rgb,
             observed_components=tuple(obs_nodes),
             observed_edges=tuple(sorted(obs_edges_set)),
+        )
+
+    def verify_uploaded_bytes(
+        self,
+        raw_bytes: bytes,
+        *,
+        filename: str = "uploaded_scan.png",
+        declared_model_id: str | None = None,
+        clearance_scope: str = "internal",
+        occlusion_confidence_floor: float = 0.38,
+    ) -> VerificationArtifacts:
+        """Verify arbitrary uploaded `.dcs`, `.hif`, `.tiff`, `.bmp`, `.jpg`, or `.png` bytes."""
+        from PIL import Image
+
+        arr_norm, dicos_meta, z_plane = load_xray_image_bytes(raw_bytes)
+        target_h, target_w = 384, 192
+        if arr_norm.shape != (target_h, target_w):
+            pil_img = Image.fromarray(
+                np.round(np.clip(arr_norm, 0.0, 1.0) * 255.0).astype(np.uint8),
+                mode="L",
+            ).resize((target_w, target_h), Image.Resampling.BILINEAR)
+            arr_norm = np.asarray(pil_img, dtype=np.float32) / 255.0
+
+        # Invert display radiograph (`1 - trans_low` inverted/normalized) back into optical density
+        # Our `to_uint8_radiograph` maps higher attenuation -> darker/brighter consistently:
+        # Check mean border brightness to auto-detect bright-background vs dark-background convention.
+        border_vals = np.concatenate(
+            [arr_norm[:8, :].ravel(), arr_norm[-8:, :].ravel(), arr_norm[:, :8].ravel(), arr_norm[:, -8:].ravel()]
+        )
+        border_med = float(np.median(border_vals))
+        trans_blend = np.clip(arr_norm if border_med > 0.5 else (1.0 - arr_norm), 0.025, 1.0).astype(np.float32)
+        # De-blend `0.65*T_low + 0.35*T_high` radiograph back onto 60/140 kVp optical density manifold
+        od_blend = (-np.log(trans_blend)).astype(np.float32)
+        od_low = np.clip(od_blend * 1.28, 0.0, 4.5).astype(np.float32)
+        trans_low = np.clip(np.exp(-od_low), 0.025, 1.0).astype(np.float32)
+
+        if z_plane is not None and z_plane.shape == (target_h, target_w):
+            z_map = z_plane.astype(np.float32)
+            od_high = np.clip(od_low * 0.28, 0.0, 2.5).astype(np.float32)
+        else:
+            # Single-energy raster upload: estimate high-energy OD & pseudo-Z_eff from attenuation density
+            od_high = np.clip(od_low * 0.28, 0.0, 2.5).astype(np.float32)
+            z_map = estimate_z_effective_from_dual_energy(od_low, od_high)
+
+        trans_high = np.clip(np.exp(-od_high), 0.025, 1.0).astype(np.float32)
+        resolved_declared = declared_model_id or (
+            dicos_meta.declared_model_id if dicos_meta and dicos_meta.declared_model_id != "unknown" else "auto_detect"
+        )
+        scan_id = (
+            dicos_meta.scan_id
+            if dicos_meta is not None
+            else f"upload_{filename.rsplit('.', 1)[0]}"
+        )
+
+        # Evaluate 0-deg vs 180-deg orientation and pick higher make/model confidence
+        def _build_scan(od_l: np.ndarray, od_h: np.ndarray, t_l: np.ndarray, t_h: np.ndarray, zm: np.ndarray) -> SyntheticXRayScan:
+            return SyntheticXRayScan(
+                scan_id=scan_id,
+                model_id="unknown_upload",
+                declared_model_id=resolved_declared,
+                manufacturer="Unknown",
+                segment=list_phone_templates()[0].segment,
+                low_energy_transmission=t_l,
+                high_energy_transmission=t_h,
+                optical_density_low=od_l,
+                optical_density_high=od_h,
+                z_effective_map=zm,
+                components=(),
+                adjacency_edges=(),
+                provenance=make_synthetic_royalty_free_provenance("uploaded_operator_scan"),
+            )
+
+        scan_0 = _build_scan(od_low, od_high, trans_low, trans_high, z_map)
+        art_0 = self.verify_scan(
+            scan_0,
+            declared_model_id=None if resolved_declared == "auto_detect" else resolved_declared,
+            clearance_scope=clearance_scope,
+        )
+        scan_180 = _build_scan(
+            np.rot90(od_low, 2).copy(),
+            np.rot90(od_high, 2).copy(),
+            np.rot90(trans_low, 2).copy(),
+            np.rot90(trans_high, 2).copy(),
+            np.rot90(z_map, 2).copy(),
+        )
+        art_180 = self.verify_scan(
+            scan_180,
+            declared_model_id=None if resolved_declared == "auto_detect" else resolved_declared,
+            clearance_scope=clearance_scope,
+        )
+        best = art_180 if art_180.verdict.make_model_confidence > art_0.verdict.make_model_confidence + 0.04 else art_0
+
+        # If `auto_detect` was passed, don't flag a false MODEL_MISMATCH_COUNTERFEIT against literal "auto_detect"
+        v = best.verdict
+        if resolved_declared == "auto_detect" and not v.make_model_match:
+            new_is_anom = bool(v.findings)
+            new_disp = (
+                v.disposition
+                if v.findings
+                else InspectionDisposition.GENUINE_PASS
+            )
+            v = v.model_copy(
+                update={
+                    "declared_make_model": v.predicted_make_model,
+                    "make_model_match": True,
+                    "is_anomalous": new_is_anom,
+                    "disposition": new_disp,
+                    "analyst_review_required": new_is_anom,
+                }
+            )
+
+        # HMGCC Q83 heavy-occlusion abstention check
+        saturated_ratio = float(np.mean(od_low > 3.2))
+        if v.make_model_confidence < occlusion_confidence_floor or saturated_ratio > 0.48:
+            v = v.model_copy(
+                update={
+                    "is_anomalous": True,
+                    "disposition": InspectionDisposition.OCCLUDED_DEFER_MANUAL_SCAN,
+                    "overall_confidence": round(min(v.make_model_confidence, 0.49), 4),
+                    "visual_explanation_summary": (
+                        f"DEFER [OCCLUDED_DEFER_MANUAL_SCAN]: Insufficient clear signal "
+                        f"(model_conf={v.make_model_confidence:.1%}, high-Z occlusion={saturated_ratio:.1%}). "
+                        "Per HMGCC Q83 abstention policy, route parcel for secondary angle or manual inspection."
+                    ),
+                    "analyst_review_required": True,
+                }
+            )
+
+        return VerificationArtifacts(
+            verdict=v,
+            residual_heatmap=best.residual_heatmap,
+            z_effective_delta_map=best.z_effective_delta_map,
+            anomaly_saliency_map=best.anomaly_saliency_map,
+            annotated_overlay_rgb=best.annotated_overlay_rgb,
+            observed_components=best.observed_components,
+            observed_edges=best.observed_edges,
         )
 
 
