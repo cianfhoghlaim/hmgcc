@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 476" width="1200" height="476" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b71c7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .t-title { font-size: 18px; font-weight: 800; fill: #ffffff; }
+      .t-sub { font-size: 12px; fill: #cbd5e1; }
+      .t-banner { font-size: 10px; font-weight: 700; fill: #ffffff; letter-spacing: 0.8px; }
+      .t-head { font-size: 12.5px; font-weight: 700; fill: #0b2545; }
+      .t-head-w { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .t-body { font-size: 10.8px; fill: #475569; }
+      .t-body-d { font-size: 10.8px; fill: #0f172a; }
+      .t-mono { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b2545; }
+      .t-badge { font-size: 9.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="1200" height="476" fill="#f4f6f9"/>
+  <rect width="1200" height="22" fill="#2b71c7"/>
+  <text x="600.0" y="15" text-anchor="middle" class="t-banner">UK OFFICIAL &#8212; HMGCC CO-CREATION SOVEREIGN ARCHITECTURE SCHEMATIC</text>
+  <rect y="22" width="1200" height="62" fill="#0b2545"/>
+  <text x="26" y="50" class="t-title">4. Dual-Mode Bonneagar Infrastructure (18 GOLD_STANDARD Stacks)</text>
+  <text x="26" y="70" class="t-sub">Mode A Sovereign Enclave (Komodo v2 + Pangolin EE + Locket) -&gt; Mode B Disconnected Wired HMGCC Appliance</text>
+  <rect x="26" y="106" width="560" height="330" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+<text x="44" y="130" class="t-head">Mode A &#8212; Sovereign Enclave (Komodo v2 + Pangolin EE + Locket tmpfs)</text>
+<text x="44" y="148" class="t-body">Control &amp; Substrate Stacks (11 stacks, flat dual-site blueprints, 4-tier self-hosted Pulumi)</text>
+<rect x="44" y="166" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="54" y="186" class="t-mono" font-weight="700">adk-web</text>
+<rect x="54" y="194" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="83" y="204" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="120" y="204" class="t-body">6/6 GOLD</text>
+<rect x="220" y="166" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="230" y="186" class="t-mono" font-weight="700">crawl4ai</text>
+<rect x="230" y="194" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="259" y="204" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="296" y="204" class="t-body">6/6 GOLD</text>
+<rect x="396" y="166" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="406" y="186" class="t-mono" font-weight="700">docling-serve</text>
+<rect x="406" y="194" width="58" height="14" rx="3" fill="#0f766e"/>
+<text x="435" y="204" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">AIRGAP</text>
+<text x="472" y="204" class="t-body">6/6 GOLD</text>
+<rect x="44" y="228" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="54" y="248" class="t-mono" font-weight="700">infisical</text>
+<rect x="54" y="256" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="83" y="266" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="120" y="266" class="t-body">6/6 GOLD</text>
+<rect x="220" y="228" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="230" y="248" class="t-mono" font-weight="700">komodo</text>
+<rect x="230" y="256" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="259" y="266" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="296" y="266" class="t-body">6/6 GOLD</text>
+<rect x="396" y="228" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="406" y="248" class="t-mono" font-weight="700">lakehouse</text>
+<rect x="406" y="256" width="58" height="14" rx="3" fill="#0f766e"/>
+<text x="435" y="266" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">AIRGAP</text>
+<text x="472" y="266" class="t-body">6/6 GOLD</text>
+<rect x="44" y="290" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="54" y="310" class="t-mono" font-weight="700">langfuse</text>
+<rect x="54" y="318" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="83" y="328" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="120" y="328" class="t-body">6/6 GOLD</text>
+<rect x="220" y="290" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="230" y="310" class="t-mono" font-weight="700">litellm</text>
+<rect x="230" y="318" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="259" y="328" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="296" y="328" class="t-body">6/6 GOLD</text>
+<rect x="396" y="290" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="406" y="310" class="t-mono" font-weight="700">pangolin</text>
+<rect x="406" y="318" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="435" y="328" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="472" y="328" class="t-body">6/6 GOLD</text>
+<rect x="44" y="352" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="54" y="372" class="t-mono" font-weight="700">paseo</text>
+<rect x="54" y="380" width="58" height="14" rx="3" fill="#2b71c7"/>
+<text x="83" y="390" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">CONTROL</text>
+<text x="120" y="390" class="t-body">6/6 GOLD</text>
+<rect x="220" y="352" width="164" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="230" y="372" class="t-mono" font-weight="700">unsloth-serve</text>
+<rect x="230" y="380" width="58" height="14" rx="3" fill="#0f766e"/>
+<text x="259" y="390" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">AIRGAP</text>
+<text x="296" y="390" class="t-body">6/6 GOLD</text>
+<rect x="614" y="106" width="560" height="330" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="7 4"/>
+<text x="632" y="130" class="t-head">Mode B &#8212; Disconnected Wired Air-Gap (compose.airgap.yaml, internal: true)</text>
+<text x="632" y="148" class="t-body">HMGCC App &amp; UKIC/GCHQ OSS Stacks (7 stacks, zero external egress, offline bundle)</text>
+<rect x="632" y="166" width="252" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="644" y="186" class="t-mono" font-weight="700">bailo</text>
+<rect x="644" y="194" width="84" height="14" rx="3" fill="#991b1b"/>
+<text x="686" y="204" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">INTERNAL: TRUE</text>
+<text x="738" y="204" class="t-body">6/6 GOLD + OCI</text>
+<rect x="900" y="166" width="252" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="912" y="186" class="t-mono" font-weight="700">cyberchef</text>
+<rect x="912" y="194" width="84" height="14" rx="3" fill="#991b1b"/>
+<text x="954" y="204" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">INTERNAL: TRUE</text>
+<text x="1006" y="204" class="t-body">6/6 GOLD + OCI</text>
+<rect x="632" y="228" width="252" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="644" y="248" class="t-mono" font-weight="700">gaffer</text>
+<rect x="644" y="256" width="84" height="14" rx="3" fill="#991b1b"/>
+<text x="686" y="266" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">INTERNAL: TRUE</text>
+<text x="738" y="266" class="t-body">6/6 GOLD + OCI</text>
+<rect x="900" y="228" width="252" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="912" y="248" class="t-mono" font-weight="700">hmgcc-dagster</text>
+<rect x="912" y="256" width="84" height="14" rx="3" fill="#991b1b"/>
+<text x="954" y="266" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">INTERNAL: TRUE</text>
+<text x="1006" y="266" class="t-body">6/6 GOLD + OCI</text>
+<rect x="632" y="290" width="252" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="644" y="310" class="t-mono" font-weight="700">hmgcc-poc</text>
+<rect x="644" y="318" width="84" height="14" rx="3" fill="#991b1b"/>
+<text x="686" y="328" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">INTERNAL: TRUE</text>
+<text x="738" y="328" class="t-body">6/6 GOLD + OCI</text>
+<rect x="900" y="290" width="252" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="912" y="310" class="t-mono" font-weight="700">hmgcc-web</text>
+<rect x="912" y="318" width="84" height="14" rx="3" fill="#991b1b"/>
+<text x="954" y="328" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">INTERNAL: TRUE</text>
+<text x="1006" y="328" class="t-body">6/6 GOLD + OCI</text>
+<rect x="632" y="352" width="252" height="50" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="644" y="372" class="t-mono" font-weight="700">stroom</text>
+<rect x="644" y="380" width="84" height="14" rx="3" fill="#991b1b"/>
+<text x="686" y="390" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">INTERNAL: TRUE</text>
+<text x="738" y="390" class="t-body">6/6 GOLD + OCI</text>
+<line x1="586" y1="270" x2="614" y2="270" stroke="#2b71c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect y="456" width="1200" height="20" fill="#2b71c7"/>
+  <text x="600.0" y="470" text-anchor="middle" class="t-banner">GENERATED DETERMINISTICALLY FROM /Users/cianmacandeisigh/dev/hmgcc &#8212; ZERO PUBLIC CLOUD EGRESS</text>
+</svg>

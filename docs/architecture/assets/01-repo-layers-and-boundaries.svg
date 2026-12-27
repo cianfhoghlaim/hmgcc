@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 544" width="1200" height="544" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b71c7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .t-title { font-size: 18px; font-weight: 800; fill: #ffffff; }
+      .t-sub { font-size: 12px; fill: #cbd5e1; }
+      .t-banner { font-size: 10px; font-weight: 700; fill: #ffffff; letter-spacing: 0.8px; }
+      .t-head { font-size: 12.5px; font-weight: 700; fill: #0b2545; }
+      .t-head-w { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .t-body { font-size: 10.8px; fill: #475569; }
+      .t-body-d { font-size: 10.8px; fill: #0f172a; }
+      .t-mono { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b2545; }
+      .t-badge { font-size: 9.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="1200" height="544" fill="#f4f6f9"/>
+  <rect width="1200" height="22" fill="#2b71c7"/>
+  <text x="600.0" y="15" text-anchor="middle" class="t-banner">UK OFFICIAL &#8212; HMGCC CO-CREATION SOVEREIGN ARCHITECTURE SCHEMATIC</text>
+  <rect y="22" width="1200" height="62" fill="#0b2545"/>
+  <text x="26" y="50" class="t-title">1. Standalone Repository Layered Topology &amp; Air-Gap Boundary</text>
+  <text x="26" y="70" class="t-sub">Introspected live from /Users/cianmacandeisigh/dev/hmgcc — zero external sruth/cianfhoghlaim imports</text>
+  <g>
+  <rect x="26" y="106" width="270" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="26" y="106" width="270" height="6" rx="3" fill="#2b71c7"/>
+  <text x="38" y="130" class="t-head">Presentation &amp; Analyst UX</text>
+  <text x="38" y="148" class="t-body">web/apps/hmgcc-console (Vite + React 19)</text>
+<text x="38" y="163" class="t-body">web/packages/ic-ui-theme (UKIC tokens)</text>
+<text x="38" y="178" class="t-body">notebooks/00..02 (Reactive Marimo)</text>
+<text x="38" y="193" class="t-body">AG-UI 1.0 SSE + Upload Dropzone</text>
+</g>
+<g>
+  <rect x="322" y="106" width="270" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="322" y="106" width="270" height="6" rx="3" fill="#2b71c7"/>
+  <text x="334" y="130" class="t-head">API &amp; Orchestration Gateways</text>
+  <text x="334" y="148" class="t-body">web/hono-api (:8788 AG-UI SSE Proxy)</text>
+<text x="334" y="163" class="t-body">meaisinfhoghlaim/hmgcc_poc/server.py</text>
+<text x="334" y="178" class="t-body">  (:8789 FastAPI Multipart &amp; PNG API)</text>
+<text x="334" y="193" class="t-body">agents/fleet/ (6 Specialist Agents)</text>
+</g>
+<g>
+  <rect x="618" y="106" width="276" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="618" y="106" width="276" height="6" rx="3" fill="#6d28d9"/>
+  <text x="630" y="130" class="t-head">Governance, Specs &amp; Plans</text>
+  <text x="630" y="148" class="t-body">openspec/ (6 Specs + 6 Changes, strict)</text>
+<text x="630" y="163" class="t-body">docs/bid/ (Jan 14 Stage 1 + Feb 4 Stage 2)</text>
+<text x="630" y="178" class="t-body">docs/plans/ (PLAN-01 .. PLAN-05)</text>
+<text x="630" y="193" class="t-body">docs/corpus/ + docs/adjacent-research/</text>
+</g>
+<g>
+  <rect x="920" y="106" width="254" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="920" y="106" width="254" height="6" rx="3" fill="#0f766e"/>
+  <text x="932" y="130" class="t-head">Shared Workspace Packages</text>
+  <text x="932" y="148" class="t-body">packages/* (8 dual-ns pkgs)</text>
+<text x="932" y="163" class="t-body">model-registry · dlt-common · fleet</text>
+<text x="932" y="178" class="t-body">agui-bridge · observability · theming</text>
+<text x="932" y="193" class="t-body">oss-browser · codeolas (65 sources)</text>
+</g>
+<g>
+  <rect x="26" y="240" width="360" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="26" y="240" width="360" height="6" rx="3" fill="#0f766e"/>
+  <text x="38" y="264" class="t-head">Core ML &amp; Physics Forensics (meaisinfhoghlaim/)</text>
+  <text x="38" y="282" class="t-body">hmgcc_poc/ (60/140 kVp Beer-Lambert + Zeff LUT)</text>
+<text x="38" y="297" class="t-body">threat_mutator.py (4 covert implant classes)</text>
+<text x="38" y="312" class="t-body">topological_verifier.py (ROI + Clutter Debias + Q83)</text>
+<text x="38" y="327" class="t-body">wargaming_audio/ (18-spkr wired + .odt exporter)</text>
+<text x="38" y="342" class="t-body">models/ + ocr/ + evaluation/ (12 models/5 OEMs)</text>
+</g>
+<g>
+  <rect x="412" y="240" width="360" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="412" y="240" width="360" height="6" rx="3" fill="#2b71c7"/>
+  <text x="424" y="264" class="t-head">5-Stage Data &amp; AI Lakehouse Pipeline</text>
+  <text x="424" y="282" class="t-body">dlt_sources/ (OSINT allowlist: 31 entries)</text>
+<text x="424" y="297" class="t-body">baml_src/ (8 schemas: 23 classes / 11 fns)</text>
+<text x="424" y="312" class="t-body">cocoindex_flows/ (CocoIndex 1.4 incremental RRF)</text>
+<text x="424" y="327" class="t-body">orchestration/ (18 Dagster assets, 3 checks)</text>
+<text x="424" y="342" class="t-body">motherduck/ (DuckDB/DuckLake SQL Dives)</text>
+</g>
+<g>
+  <rect x="798" y="240" width="376" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="798" y="240" width="376" height="6" rx="3" fill="#b45309"/>
+  <text x="810" y="264" class="t-head">Bonneagar Production &amp; Air-Gap Fleet</text>
+  <text x="810" y="282" class="t-body">bonneagar/stacks/* (18 GOLD_STANDARD stacks)</text>
+<text x="810" y="297" class="t-body">Air-gap overlays: 10 compose.airgap.yaml</text>
+<text x="810" y="312" class="t-body">7 HMGCC/UKIC OSS: Bailo, Gaffer, Stroom, CyberChef...</text>
+<text x="810" y="327" class="t-body">11 Substrate: Lakehouse, Unsloth, Komodo, Pangolin...</text>
+<text x="810" y="342" class="t-body">iac/ (4-tier self-hosted Pulumi, zero Pulumi Cloud)</text>
+</g>
+<rect x="26" y="394" width="1148" height="106" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="44" y="418" font-size="12" font-weight="800" fill="#991b1b">GITIGNORED LOCAL BOUNDARY &#8212; ZERO RAW FILES, WEIGHTS, OR LAKEHOUSE BINARIES EVER COMMITTED</text>
+<g>
+  <rect x="44" y="430" width="352" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="44" y="430" width="352" height="6" rx="3" fill="#991b1b"/>
+  <text x="56" y="454" class="t-head">stedding/hmgcc_datasets/</text>
+  <text x="56" y="472" class="t-body">CC BY-4.0 / CC0 / BSD-3 real &amp; calibrated data</text>
+<text x="56" y="487" class="t-body">dataset_provenance_ledger.json + sample_uploads/</text>
+</g>
+<g>
+  <rect x="420" y="430" width="352" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="420" y="430" width="352" height="6" rx="3" fill="#991b1b"/>
+  <text x="432" y="454" class="t-head">stedding/hmgcc_lakehouse/</text>
+  <text x="432" y="472" class="t-body">hmgcc.duckdb (14 persisted DLT tables)</text>
+<text x="432" y="487" class="t-body">lancedb/ (multimodal vectors + BM25 FTS index)</text>
+</g>
+<g>
+  <rect x="796" y="430" width="360" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="796" y="430" width="360" height="6" rx="3" fill="#991b1b"/>
+  <text x="808" y="454" class="t-head">stedding/hmgcc_poc_artifacts/ &amp; hmgcc_corpus_raw/</text>
+  <text x="808" y="472" class="t-body">submission_pack/ (1-page, 1-slide &amp; profile PDFs)</text>
+<text x="808" y="487" class="t-body">Read-only source PDFs + cloned UKIC OSS repos</text>
+</g>
+<line x1="296" y1="156" x2="322" y2="156" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="455" y1="208" x2="260" y2="240" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="485" y1="208" x2="550" y2="240" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="386" y1="300" x2="412" y2="300" stroke="#0f766e" stroke-width="2" marker-end="url(#arrowTeal)"/>
+<line x1="772" y1="300" x2="798" y2="300" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="210" y1="358" x2="210" y2="430" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+<line x1="590" y1="358" x2="590" y2="430" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+  <rect y="524" width="1200" height="20" fill="#2b71c7"/>
+  <text x="600.0" y="538" text-anchor="middle" class="t-banner">GENERATED DETERMINISTICALLY FROM /Users/cianmacandeisigh/dev/hmgcc &#8212; ZERO PUBLIC CLOUD EGRESS</text>
+</svg>

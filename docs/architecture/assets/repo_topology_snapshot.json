@@ -1,0 +1,475 @@
+{
+  "schema_version": "hmgcc-repo-topology-snapshot/v1",
+  "generated_at_utc": "2026-12-27T07:33:35.793529+00:00",
+  "repo_name": "cianfhoghlaim/hmgcc",
+  "counts": {
+    "bonneagar_stacks": 18,
+    "airgap_stacks": 10,
+    "hmgcc_oss_stacks": 7,
+    "workspace_packages": 8,
+    "baml_files": 8,
+    "baml_classes": 23,
+    "baml_functions": 11,
+    "osint_allowlist_entries": 31,
+    "dagster_assets": 18,
+    "dagster_checks": 3,
+    "builtin_phone_models": 12,
+    "builtin_manufacturers": 5
+  },
+  "stacks": [
+    {
+      "name": "adk-web",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "bailo",
+      "group": "hmgcc_oss",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "crawl4ai",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "cyberchef",
+      "group": "hmgcc_oss",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "docling-serve",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "gaffer",
+      "group": "hmgcc_oss",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "hmgcc-dagster",
+      "group": "hmgcc_oss",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "hmgcc-poc",
+      "group": "hmgcc_oss",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "hmgcc-web",
+      "group": "hmgcc_oss",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "infisical",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "komodo",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "lakehouse",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "langfuse",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "litellm",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "pangolin",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "paseo",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": false,
+      "has_oci": true
+    },
+    {
+      "name": "stroom",
+      "group": "hmgcc_oss",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    },
+    {
+      "name": "unsloth-serve",
+      "group": "control_substrate",
+      "gold_standard_files": 6,
+      "is_gold_standard": true,
+      "has_airgap": true,
+      "has_oci": true
+    }
+  ],
+  "packages": [
+    {
+      "name": "agui-bridge",
+      "python_files": 10,
+      "has_tests": false
+    },
+    {
+      "name": "codeolas",
+      "python_files": 44,
+      "has_tests": true
+    },
+    {
+      "name": "dlt-common",
+      "python_files": 24,
+      "has_tests": false
+    },
+    {
+      "name": "fleet",
+      "python_files": 46,
+      "has_tests": false
+    },
+    {
+      "name": "model-registry",
+      "python_files": 6,
+      "has_tests": true
+    },
+    {
+      "name": "observability",
+      "python_files": 10,
+      "has_tests": false
+    },
+    {
+      "name": "oss-browser",
+      "python_files": 6,
+      "has_tests": true
+    },
+    {
+      "name": "theming",
+      "python_files": 6,
+      "has_tests": false
+    }
+  ],
+  "baml_files": [
+    {
+      "file": "clients.baml",
+      "classes": 0,
+      "functions": 0
+    },
+    {
+      "file": "cocreation_challenges.baml",
+      "classes": 3,
+      "functions": 2
+    },
+    {
+      "file": "generators.baml",
+      "classes": 0,
+      "functions": 0
+    },
+    {
+      "file": "hardware_forensics.baml",
+      "classes": 8,
+      "functions": 3
+    },
+    {
+      "file": "oss_governance.baml",
+      "classes": 4,
+      "functions": 2
+    },
+    {
+      "file": "smart_assistant.baml",
+      "classes": 4,
+      "functions": 1
+    },
+    {
+      "file": "trl_assessment.baml",
+      "classes": 1,
+      "functions": 1
+    },
+    {
+      "file": "wargaming_audio.baml",
+      "classes": 3,
+      "functions": 2
+    }
+  ],
+  "allowlist": {
+    "total": 31,
+    "by_category": {
+      "ai_ethics_governance": 1,
+      "cyber_security": 2,
+      "defence_doctrine": 2,
+      "defence_innovation": 1,
+      "defence_ministry": 1,
+      "defence_research": 1,
+      "hmgcc_integration_internal": 3,
+      "hmgcc_integration_upstream": 6,
+      "intelligence_agency": 3,
+      "intelligence_oversight": 3,
+      "national_security_engineering": 2,
+      "open_ecad_hardware_priors": 3,
+      "royalty_free_xray_dataset": 3
+    }
+  },
+  "dagster": {
+    "total_assets": 18,
+    "total_checks": 3,
+    "checks": [
+      "bailo_v2_compliance_cards_check_royalty_free_ip_firewall",
+      "twelve_week_trl_readiness_report_check_trl5_minimum_gate",
+      "airgap_enclave_posture_check_zero_cloud_egress_airgap"
+    ],
+    "jobs": 2,
+    "schedules": 1,
+    "sensors": 1,
+    "assets_by_group": {
+      "0_foundation": [
+        "airgap_enclave_posture",
+        "osint_allowlist_manifest"
+      ],
+      "1_ingestion": [
+        "dlt_h3_freight_corridor_scores",
+        "dlt_hardware_forensics_ontology",
+        "dlt_hmgcc_cocreation_catalog",
+        "dlt_ncsc_cyber_oversight",
+        "dlt_uk_defence_doctrine"
+      ],
+      "2_extraction": [
+        "synthetic_xray_cohort_manifest",
+        "typed_hardware_anomaly_extractions",
+        "wargaming_transcript_extractions"
+      ],
+      "3_indexing": [
+        "cocoindex_defence_osint_chunks",
+        "cocoindex_hardware_forensics_chunks",
+        "cocoindex_hmgcc_challenge_chunks"
+      ],
+      "4_analytics": [
+        "bailo_v2_compliance_cards",
+        "gaffer_pcb_topology_graph_bundle",
+        "motherduck_federated_dive_snapshots",
+        "stroom_official_audit_log_stream"
+      ],
+      "5_agent_ops": [
+        "twelve_week_trl_readiness_report"
+      ]
+    }
+  },
+  "phones": {
+    "builtin_phone_models": 12,
+    "manufacturers": [
+      "Apple",
+      "Fairphone",
+      "Google",
+      "Nothing",
+      "Samsung"
+    ],
+    "models": [
+      {
+        "model_id": "apple_iphone_16_pro",
+        "manufacturer": "Apple",
+        "display_name": "Apple iPhone 16 Pro",
+        "segment": "flagship"
+      },
+      {
+        "model_id": "apple_iphone_16e",
+        "manufacturer": "Apple",
+        "display_name": "Apple iPhone 16e",
+        "segment": "mid_range"
+      },
+      {
+        "model_id": "apple_iphone_17_pro",
+        "manufacturer": "Apple",
+        "display_name": "Apple iPhone 17 Pro",
+        "segment": "flagship"
+      },
+      {
+        "model_id": "fairphone_5_modular",
+        "manufacturer": "Fairphone",
+        "display_name": "Fairphone 5 Modular",
+        "segment": "mid_range"
+      },
+      {
+        "model_id": "google_pixel_10_pro",
+        "manufacturer": "Google",
+        "display_name": "Google Pixel 10 Pro",
+        "segment": "flagship"
+      },
+      {
+        "model_id": "google_pixel_8a",
+        "manufacturer": "Google",
+        "display_name": "Google Pixel 8a",
+        "segment": "mid_range"
+      },
+      {
+        "model_id": "google_pixel_9a",
+        "manufacturer": "Google",
+        "display_name": "Google Pixel 9a",
+        "segment": "mid_range"
+      },
+      {
+        "model_id": "nothing_phone_2a_odm",
+        "manufacturer": "Nothing",
+        "display_name": "Nothing Phone (2a)",
+        "segment": "mid_range"
+      },
+      {
+        "model_id": "samsung_galaxy_a27_5g",
+        "manufacturer": "Samsung",
+        "display_name": "Samsung Galaxy A27 5G",
+        "segment": "mid_range"
+      },
+      {
+        "model_id": "samsung_galaxy_a55_5g",
+        "manufacturer": "Samsung",
+        "display_name": "Samsung Galaxy A55 5G",
+        "segment": "mid_range"
+      },
+      {
+        "model_id": "samsung_galaxy_s25",
+        "manufacturer": "Samsung",
+        "display_name": "Samsung Galaxy S25",
+        "segment": "flagship"
+      },
+      {
+        "model_id": "samsung_galaxy_s25_ultra",
+        "manufacturer": "Samsung",
+        "display_name": "Samsung Galaxy S25 Ultra",
+        "segment": "flagship"
+      }
+    ]
+  },
+  "telemetry": {
+    "holdout": {
+      "total_scans": 36,
+      "models_evaluated": 12,
+      "manufacturers_evaluated": 5,
+      "metrics": {
+        "make_model_accuracy": 1.0,
+        "hmgcc_desirable_80pct_passed": true,
+        "precision": 0.9231,
+        "recall": 1.0,
+        "f1_score": 0.96,
+        "false_positive_rate": 0.1667,
+        "confusion_matrix": {
+          "tp": 24,
+          "tn": 10,
+          "fp": 2,
+          "fn": 0
+        },
+        "expected_calibration_error": 0.0161,
+        "mean_latency_ms": 33.99,
+        "p95_latency_ms": 30.71,
+        "total_runtime_seconds": 2.88
+      },
+      "occlusion_abstention_q83_passed": true,
+      "fifteenth_model_onboarding_ms": 76.34
+    },
+    "hydration": {
+      "duckdb_tables": 14,
+      "duckdb_total_rows": 166,
+      "lancedb_tables": {
+        "xray_reference_signatures": 12,
+        "hmgcc_knowledge_chunks": 32
+      },
+      "fts_indexed": true
+    }
+  },
+  "adr_choices": [
+    {
+      "id": "ADR-01",
+      "title": "Physics-Guided CAD Synthesis + Macro-Topological Graph Diff vs. Pure CNN",
+      "chosen": "Polychromatic Beer-Lambert / gVirtualXRay + ECAD adjacency graph diff",
+      "rejected": "Vanilla 2D YOLO / Faster-R-CNN trained on warehouse scans",
+      "why": "Solves new-phone cold-start (<2h zero-code onboarding), whitelists SIM/eSIM SKU variants, and avoids manual dataset curation."
+    },
+    {
+      "id": "ADR-02",
+      "title": "Royalty-Free Dataset Firewall vs. Academic Baggage Sets",
+      "chosen": "COMPASS-XP & FICS-PCB (CC BY 4.0) + gVXR (BSD-3) + post-180d FCC priors",
+      "rejected": "HiXray / PIDray / SIXray / LDXray (CC BY-NC / Research-Only)",
+      "why": "Cranfield/HMGCC handover mandates a royalty-free internal-use training dataset licence; fail-closed NonDeliverableDatasetError blocks contamination."
+    },
+    {
+      "id": "ADR-03",
+      "title": "Embedded DuckDB / DuckLake + LanceDB vs. Heavy Server Databases",
+      "chosen": "Persisted DuckDB 1.5 + LanceDB v2.2 (vector + BM25 FTS) on local disk / Garage S3",
+      "rejected": "Mandatory cloud warehouses or multi-GB JVM cluster databases",
+      "why": "ACID crash-resilient single-node air-gap install from first boot (Q63) that scales cleanly to Garage S3 + Lakekeeper in Mode A."
+    },
+    {
+      "id": "ADR-04",
+      "title": "Option C Surgical Apache-2.0 Deliverable Carve-Out",
+      "chosen": "Apache-2.0 + royalty-free Crown grant on deliverables; strict OSINT boundary on core",
+      "rejected": "Unconditional full relicensing or closed-source proprietary lock-in",
+      "why": "Protects dual-use commercial spin-out IP while granting UK Crown perpetual royalty-free internal-use rights."
+    },
+    {
+      "id": "ADR-05",
+      "title": "BAML Typed Extraction + Local Gemma 4 vs. Runtime Cloud Frontier APIs",
+      "chosen": "8 typed .baml schemas + Tier-3 local Unsloth Gemma 4 (:8888) + offline fallback",
+      "rejected": "Unstructured JSON prompts or runtime calls to cloud LLMs",
+      "why": "HMGCC Q43 strictly prohibits public cloud frontier models at runtime; ClearanceScope fails closed before opening any socket."
+    },
+    {
+      "id": "ADR-06",
+      "title": "Q83 Heavy-Occlusion Abstention vs. Forced Classification",
+      "chosen": "OCCLUDED_DEFER_MANUAL_SCAN when model confidence < 0.38 or high-Z saturation > 48%",
+      "rejected": "Always returning top-1 argmax guess under heavy metallic clutter",
+      "why": "Directly honours HMGCC Q83: 'A tool that says Not enough information is more valuable than a confident wrong answer.'"
+    }
+  ]
+}

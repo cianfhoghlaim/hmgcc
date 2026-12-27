@@ -11,7 +11,8 @@
 
 ```mermaid
 flowchart LR
-    Hub["docs/README.md<br/>Master Documentation Hub"] --> Bid["docs/bid/<br/>Jan 14 Stage 1 Pitch · Feb 4 Stage 2 Spec<br/>Architecture · IP/ADR-004 · UKRI TRL"]
+    Hub["docs/README.md<br/>Master Documentation Hub"] --> Arch["docs/architecture/<br/>6 Vector SVGs · Interactive Atlas<br/>8 Mermaid Schematic Guides"]
+    Hub --> Bid["docs/bid/<br/>Jan 14 Stage 1 Pitch · Feb 4 Stage 2 Spec<br/>Architecture · IP/ADR-004 · UKRI TRL"]
     Hub --> Plans["docs/plans/<br/>Five Future Best Plans (2027-2028)<br/>Master Strategy + PLAN-01 .. PLAN-05"]
     Hub --> Corpus["docs/corpus/<br/>18-Artefact HMGCC Ground-Truth Synthesis<br/>4 Challenge PDFs + 7 Research PDFs + 6 UKIC Repos"]
     Hub --> Adj["docs/adjacent-research/<br/>Hardware/H3 Forensics · UK Defence OSINT<br/>Lakehouse/CocoIndex · Air-Gap Ops · Parity Audit"]
@@ -22,6 +23,10 @@ flowchart LR
 ---
 
 ## 2. Directory-by-Directory Guide
+
+### 2.0 [`docs/architecture/`](./architecture/00-INDEX.md) — Ground-Truth Repository Schematics, SVGs & Design-Choice Atlas
+
+- **[`architecture/00-INDEX.md`](./architecture/00-INDEX.md)** — Master visual map with 6 auto-generated UKIC vector SVGs (`assets/01..06.svg`), `repo_topology_snapshot.json`, and 7 deep-dive Mermaid guides covering repository topology, Beer-Lambert X-ray physics & codecs, Dagster/DuckDB/LanceDB lineage, `ClearanceScope`/IP firewall, dual-mode 18-stack Bonneagar topology, AG-UI/upload sequences, and the 10-ADR design-choice matrix.
 
 ### 2.1 [`docs/bid/`](./bid/README.md) — Active Jan 14 / Feb 4 HMGCC Co-Creation Bid & TRL Governance
 

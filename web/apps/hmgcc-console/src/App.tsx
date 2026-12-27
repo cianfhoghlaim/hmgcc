@@ -6,13 +6,14 @@ import {
   IcStatusPill,
   OfficialClassificationBanner,
 } from "@hmgcc/ic-ui-theme";
+import { ArchitectureAtlasView } from "./views/ArchitectureAtlasView";
 import { FiveFuturePlansView } from "./views/FiveFuturePlansView";
 import { GafferTopologyView } from "./views/GafferTopologyView";
 import { OssGovernanceView } from "./views/OssGovernanceView";
 import { WargamingAudioView } from "./views/WargamingAudioView";
 import { XRayForensicsView } from "./views/XRayForensicsView";
 
-type ConsoleTab = "xray" | "gaffer" | "oss" | "wargaming" | "future_plans";
+type ConsoleTab = "xray" | "gaffer" | "oss" | "wargaming" | "future_plans" | "architecture";
 
 const NAV_ITEMS: ReadonlyArray<{ id: ConsoleTab; label: string }> = [
   { id: "xray", label: "1. X-Ray Forensics (Jan 14 PoC)" },
@@ -20,6 +21,7 @@ const NAV_ITEMS: ReadonlyArray<{ id: ConsoleTab; label: string }> = [
   { id: "oss", label: "3. Bailo, Stroom & Air-Gap" },
   { id: "wargaming", label: "4. Wargaming 18-Speaker Audio" },
   { id: "future_plans", label: "5. Five Future Best Plans" },
+  { id: "architecture", label: "6. Architecture & Schematics" },
 ];
 
 export function App(): React.ReactElement {
@@ -131,6 +133,7 @@ export function App(): React.ReactElement {
         {activeTab === "oss" ? <OssGovernanceView /> : null}
         {activeTab === "wargaming" ? <WargamingAudioView /> : null}
         {activeTab === "future_plans" ? <FiveFuturePlansView /> : null}
+        {activeTab === "architecture" ? <ArchitectureAtlasView /> : null}
       </main>
 
       <OfficialClassificationBanner

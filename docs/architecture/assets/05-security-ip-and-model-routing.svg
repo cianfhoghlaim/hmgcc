@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b71c7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .t-title { font-size: 18px; font-weight: 800; fill: #ffffff; }
+      .t-sub { font-size: 12px; fill: #cbd5e1; }
+      .t-banner { font-size: 10px; font-weight: 700; fill: #ffffff; letter-spacing: 0.8px; }
+      .t-head { font-size: 12.5px; font-weight: 700; fill: #0b2545; }
+      .t-head-w { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .t-body { font-size: 10.8px; fill: #475569; }
+      .t-body-d { font-size: 10.8px; fill: #0f172a; }
+      .t-mono { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b2545; }
+      .t-badge { font-size: 9.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="1200" height="420" fill="#f4f6f9"/>
+  <rect width="1200" height="22" fill="#2b71c7"/>
+  <text x="600.0" y="15" text-anchor="middle" class="t-banner">UK OFFICIAL &#8212; HMGCC CO-CREATION SOVEREIGN ARCHITECTURE SCHEMATIC</text>
+  <rect y="22" width="1200" height="62" fill="#0b2545"/>
+  <text x="26" y="50" class="t-title">5. Security, ClearanceScope Zero-Egress, IP Firewall &amp; Model Routing</text>
+  <text x="26" y="70" class="t-sub">Three independent fail-closed boundaries protecting classification, cloud-egress, and Cranfield/HMGCC royalty-free handover</text>
+  <g>
+  <rect x="26" y="112" width="360" height="166" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="26" y="112" width="360" height="6" rx="3" fill="#2b71c7"/>
+  <text x="38" y="136" class="t-head">3-Tier Model Routing Chain (MODEL_REGISTRY)</text>
+  <text x="38" y="154" class="t-body">Tier 1 (Zone A Public Only): Gemini 4</text>
+<text x="38" y="169" class="t-body">  Carbon / Neon / Hydrogen (AI Studio)</text>
+<text x="38" y="184" class="t-body">Tier 2 (Zone A Fallback): Vertex AI Gemini</text>
+<text x="38" y="199" class="t-body">------------------------------------------</text>
+<text x="38" y="214" class="t-body">Tier 3 (Zone B Air-Gap PRIMARY): Local</text>
+<text x="38" y="229" class="t-body">  Unsloth Gemma 4 (26B-A4B / E4B, :8888)</text>
+<text x="38" y="244" class="t-body">  + deterministic offline BAML fallback</text>
+</g>
+<g>
+  <rect x="420" y="112" width="360" height="166" rx="6" fill="#fef2f2" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="420" y="112" width="360" height="6" rx="3" fill="#991b1b"/>
+  <text x="432" y="136" class="t-head">ClearanceScope Fail-Closed Firewall</text>
+  <text x="432" y="154" class="t-body">PUBLIC: allowlisted OSINT URLs only</text>
+<text x="432" y="169" class="t-body">  (31 entries in osint_allowlist.yaml)</text>
+<text x="432" y="184" class="t-body">INTERNAL: ZERO cloud egress enforced</text>
+<text x="432" y="199" class="t-body">  blocks non-loopback HTTP before socket</text>
+<text x="432" y="214" class="t-body">RESTRICTED: stedding vaults, local only</text>
+<text x="432" y="229" class="t-body">  raises ClearanceViolationError</text>
+<text x="432" y="244" class="t-body">ADK HITL gate on CyberChef / Stroom writes</text>
+</g>
+<g>
+  <rect x="814" y="112" width="360" height="166" rx="6" fill="#ecfdf5" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="814" y="112" width="360" height="6" rx="3" fill="#0f766e"/>
+  <text x="826" y="136" class="t-head">deliverable_to_hmgcc IP Firewall</text>
+  <text x="826" y="154" class="t-body">ALLOWED (deliverable_to_hmgcc = True):</text>
+<text x="826" y="169" class="t-body">  COMPASS-XP &amp; FICS-PCB (CC BY 4.0)</text>
+<text x="826" y="184" class="t-body">  gVirtualXRay (BSD-3) · FCC KDB 726920</text>
+<text x="826" y="199" class="t-body">  Synthetic Beer-Lambert (Apache-2.0)</text>
+<text x="826" y="214" class="t-body">------------------------------------------</text>
+<text x="826" y="229" class="t-body">QUARANTINED (deliverable_to_hmgcc = False):</text>
+<text x="826" y="244" class="t-body">  HiXray · PIDray · SIXray · LDXray (CC BY-NC)</text>
+</g>
+<line x1="386" y1="195" x2="420" y2="195" stroke="#991b1b" stroke-width="2" marker-end="url(#arrowRed)"/>
+<line x1="780" y1="195" x2="814" y2="195" stroke="#0f766e" stroke-width="2" marker-end="url(#arrowTeal)"/>
+<g>
+  <rect x="26" y="312" width="1148" height="72" rx="6" fill="#f5f3ff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="26" y="312" width="1148" height="6" rx="3" fill="#6d28d9"/>
+  <text x="38" y="336" class="t-head">ADR-004 Option C Commercial &amp; Statutory Boundary</text>
+  <text x="38" y="354" class="t-body">Supplier retains foreground IP on sovereign platform (BUSL-1.1 v2 core boundary) while granting UK Crown &amp; Cranfield University a perpetual, non-exclusive, ROYALTY-FREE</text>
+<text x="38" y="369" class="t-body">internal-use licence to the Apache-2.0 prototype software and open-format training dataset. Zero raw stedding/ or CC BY-NC files ever enter handover archives.</text>
+</g>
+  <rect y="400" width="1200" height="20" fill="#2b71c7"/>
+  <text x="600.0" y="414" text-anchor="middle" class="t-banner">GENERATED DETERMINISTICALLY FROM /Users/cianmacandeisigh/dev/hmgcc &#8212; ZERO PUBLIC CLOUD EGRESS</text>
+</svg>

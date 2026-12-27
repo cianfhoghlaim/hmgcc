@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 498" width="1200" height="498" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b71c7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .t-title { font-size: 18px; font-weight: 800; fill: #ffffff; }
+      .t-sub { font-size: 12px; fill: #cbd5e1; }
+      .t-banner { font-size: 10px; font-weight: 700; fill: #ffffff; letter-spacing: 0.8px; }
+      .t-head { font-size: 12.5px; font-weight: 700; fill: #0b2545; }
+      .t-head-w { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .t-body { font-size: 10.8px; fill: #475569; }
+      .t-body-d { font-size: 10.8px; fill: #0f172a; }
+      .t-mono { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b2545; }
+      .t-badge { font-size: 9.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="1200" height="498" fill="#f4f6f9"/>
+  <rect width="1200" height="22" fill="#2b71c7"/>
+  <text x="600.0" y="15" text-anchor="middle" class="t-banner">UK OFFICIAL &#8212; HMGCC CO-CREATION SOVEREIGN ARCHITECTURE SCHEMATIC</text>
+  <rect y="22" width="1200" height="62" fill="#0b2545"/>
+  <text x="26" y="50" class="t-title">3. Dagster 5-Stage Orchestration Lineage (18 Assets, 3 Checks)</text>
+  <text x="26" y="70" class="t-sub">From OSINT allowlist &amp; air-gap foundation -&gt; DLT -&gt; BAML/Physics -&gt; CocoIndex 1.4 -&gt; Bailo/Gaffer/Stroom/DuckLake</text>
+  <rect x="24" y="106" width="180" height="28" rx="4" fill="#0f766e"/>
+<text x="114.0" y="124" text-anchor="middle" class="t-badge">0_foundation</text>
+<rect x="24" y="146" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="114.0" y="169" text-anchor="middle" class="t-mono">airgap_enclave_posture</text>
+<rect x="24" y="194" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="114.0" y="217" text-anchor="middle" class="t-mono">osint_allowlist_manif..</text>
+<line x1="204" y1="120" x2="218" y2="120" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="218" y="106" width="180" height="28" rx="4" fill="#2b71c7"/>
+<text x="308.0" y="124" text-anchor="middle" class="t-badge">1_ingestion</text>
+<rect x="218" y="146" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="308.0" y="169" text-anchor="middle" class="t-mono">dlt_h3_freight_corrid..</text>
+<rect x="218" y="194" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="308.0" y="217" text-anchor="middle" class="t-mono">dlt_hardware_forensic..</text>
+<rect x="218" y="242" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="308.0" y="265" text-anchor="middle" class="t-mono">dlt_hmgcc_cocreation_..</text>
+<rect x="218" y="290" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="308.0" y="313" text-anchor="middle" class="t-mono">dlt_ncsc_cyber_oversi..</text>
+<rect x="218" y="338" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="308.0" y="361" text-anchor="middle" class="t-mono">dlt_uk_defence_doctrine</text>
+<line x1="398" y1="120" x2="412" y2="120" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="412" y="106" width="180" height="28" rx="4" fill="#6d28d9"/>
+<text x="502.0" y="124" text-anchor="middle" class="t-badge">2_extraction</text>
+<rect x="412" y="146" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="502.0" y="169" text-anchor="middle" class="t-mono">synthetic_xray_cohort..</text>
+<rect x="412" y="194" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="502.0" y="217" text-anchor="middle" class="t-mono">typed_hardware_anomal..</text>
+<rect x="412" y="242" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="502.0" y="265" text-anchor="middle" class="t-mono">wargaming_transcript_..</text>
+<line x1="592" y1="120" x2="606" y2="120" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="606" y="106" width="180" height="28" rx="4" fill="#b45309"/>
+<text x="696.0" y="124" text-anchor="middle" class="t-badge">3_indexing</text>
+<rect x="606" y="146" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="696.0" y="169" text-anchor="middle" class="t-mono">cocoindex_defence_osi..</text>
+<rect x="606" y="194" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="696.0" y="217" text-anchor="middle" class="t-mono">cocoindex_hardware_fo..</text>
+<rect x="606" y="242" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="696.0" y="265" text-anchor="middle" class="t-mono">cocoindex_hmgcc_chall..</text>
+<line x1="786" y1="120" x2="800" y2="120" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="800" y="106" width="180" height="28" rx="4" fill="#991b1b"/>
+<text x="890.0" y="124" text-anchor="middle" class="t-badge">4_analytics</text>
+<rect x="800" y="146" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="890.0" y="169" text-anchor="middle" class="t-mono">bailo_v2_compliance_c..</text>
+<rect x="800" y="194" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="890.0" y="217" text-anchor="middle" class="t-mono">gaffer_pcb_topology_g..</text>
+<rect x="800" y="242" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="890.0" y="265" text-anchor="middle" class="t-mono">motherduck_federated_..</text>
+<rect x="800" y="290" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="890.0" y="313" text-anchor="middle" class="t-mono">stroom_official_audit..</text>
+<line x1="980" y1="120" x2="994" y2="120" stroke="#2b71c7" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="994" y="106" width="180" height="28" rx="4" fill="#0b2545"/>
+<text x="1084.0" y="124" text-anchor="middle" class="t-badge">5_agent_ops</text>
+<rect x="994" y="146" width="180" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="1084.0" y="169" text-anchor="middle" class="t-mono">twelve_week_trl_readi..</text>
+<rect x="24" y="402" width="1152" height="58" rx="6" fill="#eff6ff" stroke="#2b71c7" stroke-width="1.3"/>
+<text x="40" y="424" class="t-head">Automated @asset_check Gates (3) + Sensor (1) + Schedule (1) + Jobs (2)</text>
+<text x="40" y="446" class="t-mono">bailo_v2_compliance_cards_check_royalty_free_ip_firewall   |   twelve_week_trl_readiness_report_check_trl5_minimum_gate   |   airgap_enclave_posture_check_zero_cloud_egress_airgap   |   sensor: hmgcc_corpus_change_sensor</text>
+  <rect y="478" width="1200" height="20" fill="#2b71c7"/>
+  <text x="600.0" y="492" text-anchor="middle" class="t-banner">GENERATED DETERMINISTICALLY FROM /Users/cianmacandeisigh/dev/hmgcc &#8212; ZERO PUBLIC CLOUD EGRESS</text>
+</svg>

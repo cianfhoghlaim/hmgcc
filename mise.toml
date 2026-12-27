@@ -61,6 +61,10 @@ run = "uv run --no-sync python scripts/cli/run_holdout_evaluation.py --assert-ga
 description = "Export page-count-verified Stage 1 1-page A4, 1-slide 16:9, and Excluded Capability Profile PDFs into stedding"
 run = "uv run --no-sync python scripts/cli/export_stage1_submission_pack.py"
 
+[tasks."docs:atlas"]
+description = "Regenerate 6 UKIC vector SVGs, topology JSON snapshot, and interactive HTML Architecture Atlas"
+run = "uv run --no-sync python scripts/cli/generate_architecture_atlas.py"
+
 [tasks."demo:up"]
 description = "Stage 4: Launch live Python FastAPI (:8789), Hono AG-UI (:8788), and Vite UKIC Console (:3088)"
 run = """
