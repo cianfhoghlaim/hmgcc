@@ -1,15 +1,15 @@
 {
   "schema_version": "hmgcc-repo-topology-snapshot/v1",
-  "generated_at_utc": "2026-12-27T07:33:35.793529+00:00",
+  "generated_at_utc": "2026-12-28T02:29:21.390112+00:00",
   "repo_name": "cianfhoghlaim/hmgcc",
   "counts": {
     "bonneagar_stacks": 18,
     "airgap_stacks": 10,
     "hmgcc_oss_stacks": 7,
     "workspace_packages": 8,
-    "baml_files": 8,
-    "baml_classes": 23,
-    "baml_functions": 11,
+    "baml_files": 9,
+    "baml_classes": 26,
+    "baml_functions": 12,
     "osint_allowlist_entries": 31,
     "dagster_assets": 18,
     "dagster_checks": 3,
@@ -233,6 +233,11 @@
     {
       "file": "smart_assistant.baml",
       "classes": 4,
+      "functions": 1
+    },
+    {
+      "file": "spec_traceability.baml",
+      "classes": 3,
       "functions": 1
     },
     {

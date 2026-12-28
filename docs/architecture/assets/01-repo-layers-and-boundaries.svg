@@ -78,7 +78,7 @@
   <rect x="412" y="240" width="360" height="6" rx="3" fill="#2b71c7"/>
   <text x="424" y="264" class="t-head">5-Stage Data &amp; AI Lakehouse Pipeline</text>
   <text x="424" y="282" class="t-body">dlt_sources/ (OSINT allowlist: 31 entries)</text>
-<text x="424" y="297" class="t-body">baml_src/ (8 schemas: 23 classes / 11 fns)</text>
+<text x="424" y="297" class="t-body">baml_src/ (9 schemas: 26 classes / 12 fns)</text>
 <text x="424" y="312" class="t-body">cocoindex_flows/ (CocoIndex 1.4 incremental RRF)</text>
 <text x="424" y="327" class="t-body">orchestration/ (18 Dagster assets, 3 checks)</text>
 <text x="424" y="342" class="t-body">motherduck/ (DuckDB/DuckLake SQL Dives)</text>

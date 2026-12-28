@@ -58,6 +58,10 @@ All six vector schematics below are **auto-generated deterministically from live
 ![Five Future Best Plans & Shared Platform Reuse Matrix](docs/architecture/assets/06-software-feature-and-plan-matrix.svg)
 *Deep dive: [`docs/architecture/07-DESIGN-CHOICES-TRADEOFFS-AND-ADR-MATRIX.md`](docs/architecture/07-DESIGN-CHOICES-TRADEOFFS-AND-ADR-MATRIX.md)*
 
+### 2.7 Structured Spec-to-Pipeline Traceability (`78b7c162`, `2df27754`, `a176bba9`)
+![Specification-to-Pipeline Traceability Matrix](docs/architecture/assets/07-spec-to-pipeline-traceability.svg)
+*Deep dive: [`docs/architecture/08-SPEC-TO-PIPELINE-TRACEABILITY.md`](docs/architecture/08-SPEC-TO-PIPELINE-TRACEABILITY.md) · BAML schema: [`baml_src/spec_traceability.baml`](baml_src/spec_traceability.baml) · Regenerate: `mise run docs:traceability`*
+
 ---
 
 ## 3. Live Interactive Upload Flow (`:3088` → `:8788` → `:8789`)
@@ -162,7 +166,7 @@ mise run openspec:validate
 
 ## 7. Complete Documentation, Bid Suite & Five Future Best Plans
 
-- **Visual Architecture & Schematics**: [`docs/architecture/00-INDEX.md`](docs/architecture/00-INDEX.md) (`01` Topology · `02` X-Ray Pipeline · `03` Dagster/Lakehouse · `04` Security/IP · `05` 18-Stack Air-Gap · `06` AG-UI Console · `07` ADRs)
+- **Visual Architecture & Schematics**: [`docs/architecture/00-INDEX.md`](docs/architecture/00-INDEX.md) (`01` Topology · `02` X-Ray Pipeline · `03` Dagster/Lakehouse · `04` Security/IP · `05` 18-Stack Air-Gap · `06` AG-UI Console · `07` ADRs · `08` Spec-to-Pipeline Traceability)
 - **Master Documentation Hub**: [`docs/README.md`](docs/README.md)
 - **HMGCC Co-Creation Jan 14 / Feb 4 Bid Suite (`docs/bid/`)**:
   - [`STAGE1-JAN14-PITCH.md`](docs/bid/STAGE1-JAN14-PITCH.md) — Submission-ready **1-Page Executive Pitch** + **1-Slide Visual Blueprint** (14 January 2027)

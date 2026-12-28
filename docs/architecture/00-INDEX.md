@@ -32,6 +32,7 @@ flowchart LR
 | **[`05-BONNEAGAR-18-STACK-AND-AIRGAP-TOPOLOGY.md`](./05-BONNEAGAR-18-STACK-AND-AIRGAP-TOPOLOGY.md)** | Mode A Sovereign Enclave vs Mode B `internal: true` Air-Gap, 8-tier boot order, 6-file `GOLD_STANDARD` anatomy | *How do all 18 Docker stacks deploy online or offline?* |
 | **[`06-UKIC-CONSOLE-AND-AGUI-SEQUENCE.md`](./06-UKIC-CONSOLE-AND-AGUI-SEQUENCE.md)** | Browser → Hono SSE → FastAPI → DuckDB/LanceDB → Gemma 4 `sequenceDiagram`, 15th-model onboarding sequence | *How does the live interactive console work end-to-end?* |
 | **[`07-DESIGN-CHOICES-TRADEOFFS-AND-ADR-MATRIX.md`](./07-DESIGN-CHOICES-TRADEOFFS-AND-ADR-MATRIX.md)** | 10 ADR trade-off cards, comparative architecture decision tree, software feature matrix (`PLAN-01`..`PLAN-05`) | *Why were these exact tools and algorithms chosen?* |
+| **[`08-SPEC-TO-PIPELINE-TRACEABILITY.md`](./08-SPEC-TO-PIPELINE-TRACEABILITY.md)** | Structured BAML extraction ledger + vector SVG [`07-spec-to-pipeline-traceability.svg`](./assets/07-spec-to-pipeline-traceability.svg) | *How does every pipeline stage trace to original HMGCC spec text?* |
 
 ---
 
@@ -43,13 +44,15 @@ flowchart LR
 
 ---
 
-## 4. Regenerating Ground-Truth Schematics
+# 4. Regenerating Ground-Truth Schematics & Spec Traceability
 
 Every SVG and the topology JSON snapshot regenerate deterministically from live repository code:
 
 ```bash
 cd /Users/cianmacandeisigh/dev/hmgcc
 mise run docs:atlas
+mise run docs:traceability
 # Or directly:
 .venv/bin/python scripts/cli/generate_architecture_atlas.py
+.venv/bin/python scripts/cli/extract_spec_traceability.py --persist-duckdb --strict
 ```

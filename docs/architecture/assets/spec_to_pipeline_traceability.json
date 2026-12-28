@@ -1,0 +1,776 @@
+{
+  "challenge_code": "78b7c162",
+  "extracted_at_utc": "2026-12-28T02:28:52.707606+00:00",
+  "total_clauses": 25,
+  "implemented_count": 19,
+  "partial_12w_count": 3,
+  "excluded_count": 3,
+  "deferred_phase2_count": 0,
+  "all_links_verified_on_disk": true,
+  "verification_errors": [],
+  "clauses": [
+    {
+      "clause_id": "78b7c162-M1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Mandatory Deliverables #1",
+      "category": "MANDATORY_DELIVERABLE",
+      "verbatim_quote": "Working prototype demonstrator reaching at least TRL 5 identifying makes/models of mobile phones from X-ray scans and flagging counterfeit/modified devices.",
+      "pipeline_design_decision": "Delivered an end-to-end offline PHOTON-TOPO core engine + loopback FastAPI/Hono/React 6-tab upload console demonstrating live radiograph verification and 4-panel overlays.",
+      "status": "PARTIAL_POC_SCALES_IN_12W",
+      "design_links": [
+        {
+          "layer": "VERIFICATION_AND_EVAL",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/topological_verifier.py",
+          "symbol_name": "MacroTopologicalVerifier",
+          "design_rationale": "Executes registration, classification, clutter debiasing, and graph diffing.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "WEB_AND_MARIMO_UX",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/server.py",
+          "symbol_name": "inspect_upload",
+          "design_rationale": "Serves live multipart upload verification with 4 base64 PNG visual panels.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "WEB_AND_MARIMO_UX",
+          "file_path": "web/apps/hmgcc-console/src/views/XRayForensicsView.tsx",
+          "symbol_name": "XRayForensicsView",
+          "design_rationale": "UKIC ic-ui-kit operator triage UI for Evelyn Rogers & TJ.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "100.0% make/model accuracy, F1=0.960, 33.99 ms/scan (Day-0 TRL 4+)",
+      "twelve_week_scaleup_note": "Scale from synthetic+clutter PoC to live sponsor/Cranfield physical handset tunnel scans in Sprint 2 (TRL 5/6)."
+    },
+    {
+      "clause_id": "78b7c162-M2",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Mandatory Deliverables #2",
+      "category": "MANDATORY_DELIVERABLE",
+      "verbatim_quote": "The software prototype and training dataset, handed over to the sponsors. Supply the dataset in an open format with a royalty-free license for internal use.",
+      "pipeline_design_decision": "Enforced fail-closed dataset IP separation (`deliverable_to_hmgcc=True`), SHA-256 provenance ledgers, Bailo v2 Data Cards, and open-format Parquet/DuckDB/PNG/JSON handover.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "DATA_INGESTION_DLT",
+          "file_path": "scripts/cli/fetch_royalty_free_datasets.py",
+          "symbol_name": "ALLOWED_SPDX_LICENSES",
+          "design_rationale": "Permits strictly CC-BY-4.0, CC0-1.0, BSD-3-Clause, and Apache-2.0 datasets.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "assert_deliverable_to_hmgcc",
+          "design_rationale": "Raises NonDeliverableDatasetError fail-closed on benchmark-only assets.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "AGENTS_AND_OSS_ADAPTERS",
+          "file_path": "agents/tools/hmgcc_integrations.py",
+          "symbol_name": "build_bailo_data_card_v2",
+          "design_rationale": "Emits validated Bailo v2 Data Card attesting royalty-free handover.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run lint:license",
+      "measured_metric": "28/28 hydrated dataset artifacts deliverable_to_hmgcc=True; 0 CC BY-NC",
+      "twelve_week_scaleup_note": "Expand handover archive to 28,000+ multi-angle gVirtualXRay + real CC BY 4.0 scans at Week 12."
+    },
+    {
+      "clause_id": "78b7c162-M3",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Mandatory Deliverables #3",
+      "category": "MANDATORY_DELIVERABLE",
+      "verbatim_quote": "Detailed technical report covering engineering, dataset provenance, validation, and operational handover.",
+      "pipeline_design_decision": "Built auto-generated architecture schematics, 8 Mermaid guides, ADR trade-off matrix, IP/TRL compliance docs, and reproducible JSON evaluation reports.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "docs/bid/ARCHITECTURE-AND-OSS-INTEGRATION.md",
+          "symbol_name": "Polychromatic Beer-Lambert Attenuation",
+          "design_rationale": "Documents full physics, codecs, lakehouse, and 6 UKIC OSS integrations.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "docs/bid/IP-LICENSING-AND-TRL-EVIDENCE.md",
+          "symbol_name": "ADR-004 Option C",
+          "design_rationale": "Documents licence boundaries, dataset firewall, and TRL evidence.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "scripts/cli/generate_architecture_atlas.py",
+          "symbol_name": "generate_atlas",
+          "design_rationale": "Auto-generates ground-truth SVGs, topology JSON, and interactive HTML Atlas.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run docs:atlas",
+      "measured_metric": "7 vector SVGs + 9 Mermaid guides + live HTML atlas",
+      "twelve_week_scaleup_note": "Append final Week 12 blind sponsor-scanner trial results and handover runbook."
+    },
+    {
+      "clause_id": "78b7c162-E1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Essential Requirement #1",
+      "category": "ESSENTIAL_REQUIREMENT",
+      "verbatim_quote": "The prototype must identify at least six different phone models. These must originate from at least three manufacturers and include a representative mix of flagship and mid-range devices.",
+      "pipeline_design_decision": "Modeled 12 built-in ECAD templates across 5 OEMs (Apple, Samsung, Google, Fairphone, Nothing) covering both flagship and mid-range tiers \u2014 doubling the essential floor.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "list_phone_templates",
+          "design_rationale": "Returns all 12 genuine parametric smartphone ECAD templates.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "DATA_INGESTION_DLT",
+          "file_path": "dlt_sources/hardware_forensics/hmgcc_counterfeit_phone_ontology.py",
+          "symbol_name": "REFERENCE_PHONE_TOPOLOGIES",
+          "design_rationale": "Hydrates normalized 12-model / 5-OEM topology rows into DuckDB.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "12 models / 5 OEMs (200% of >=6/3 floor)",
+      "twelve_week_scaleup_note": "Add iPhone 15 Pro Max & Fairphone Gen 6 3D .STL meshes in Sprint 1 (14 models total)."
+    },
+    {
+      "clause_id": "78b7c162-E2",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Essential Requirement #2",
+      "category": "ESSENTIAL_REQUIREMENT",
+      "verbatim_quote": "You must build or obtain a suitable training dataset of x-ray scans. You can use synthetic renderings for part of it.",
+      "pipeline_design_decision": "Combined polychromatic Beer-Lambert dual-energy simulation (60/140 kVp) with permissive COMPASS-XP / FICS-PCB calibration metadata and procedural 4-class implant mutations.",
+      "status": "PARTIAL_POC_SCALES_IN_12W",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "beer_lambert_polychromatic_transmission",
+          "design_rationale": "Computes physically monotonic dual-energy X-ray transmission.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/threat_mutator.py",
+          "symbol_name": "inject_threat_mutation",
+          "design_rationale": "Injects RF, optical, BMS/silicon, and BGA interposer anomalies with exact masks.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "DATA_INGESTION_DLT",
+          "file_path": "scripts/cli/fetch_royalty_free_datasets.py",
+          "symbol_name": "fetch_datasets",
+          "design_rationale": "Acquires calibrated clutter tiles, PCB texture prior, and 14-model JSON specs.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run data:fetch",
+      "measured_metric": "28 SHA-256 verified artifacts; 60 clean + 36 cluttered eval scans",
+      "twelve_week_scaleup_note": "Add full raw COMPASS-XP zip + GPU SimpleGVXR 3D cone-beam CT + real Sprint 2 handset scans."
+    },
+    {
+      "clause_id": "78b7c162-E3",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Essential Requirement #3",
+      "category": "ESSENTIAL_REQUIREMENT",
+      "verbatim_quote": "The software must work with HIF, JPEG, TIFF and BMP. Ideally, it should also be compatible with proprietary lossless image formats.",
+      "pipeline_design_decision": "Implemented unified multi-format encoder/decoder supporting Smiths `.HIF` (ISO-BMFF ftyp/mdat), NEMA `DICOS (.dcs)` 16-bit lossless + optional Z_eff plane, `.TIFF`, `.BMP`, `.JPEG`, and `.PNG`.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "save_xray_image",
+          "design_rationale": "Exports DCS, HIF, JPEG, TIFF, BMP, and PNG radiographs.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "load_xray_image_bytes",
+          "design_rationale": "Decodes uploaded bytes across all 6 formats with DICOS metadata extraction.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "inspect_dicos_metadata",
+          "design_rationale": "Validates 128-byte preamble + DICM + DCOSENV1 envelope metadata.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "6/6 formats (DCS, HIF, TIFF, BMP, JPEG, PNG) verified (~93.1% conf)",
+      "twelve_week_scaleup_note": "Validate proprietary Smiths VIEW:X .HIF firmware headers upon sponsor sample receipt in W1."
+    },
+    {
+      "clause_id": "78b7c162-E4",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Essential Requirement #4",
+      "category": "ESSENTIAL_REQUIREMENT",
+      "verbatim_quote": "Provide a confidence score that reflects how likely the prediction is to be correct.",
+      "pipeline_design_decision": "Computed truncated-L1 macro-signature similarity with temperature-scaled softmax logits (`scale=240.0`) and diffuse clutter-floor debiasing to keep confidence tightly calibrated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "VERIFICATION_AND_EVAL",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/topological_verifier.py",
+          "symbol_name": "classify_make_model",
+          "design_rationale": "Outputs calibrated top-1 make/model probability in [0.0, 1.0].",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "TYPED_EXTRACTION_BAML",
+          "file_path": "baml_src/hardware_forensics.baml",
+          "symbol_name": "XRayInspectionVerdict",
+          "design_rationale": "Carries typed make_model_confidence and overall_confidence fields.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "ECE = 0.0161 (< 0.02 target) on blind cluttered holdout",
+      "twelve_week_scaleup_note": "Re-fit temperature scalar on real Sprint 2 physical X-ray tunnel validation split."
+    },
+    {
+      "clause_id": "78b7c162-E5",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Essential Requirement #5",
+      "category": "ESSENTIAL_REQUIREMENT",
+      "verbatim_quote": "Provide a visual explanation (for example, a heat map or component overlay) showing why the model reached its conclusion.",
+      "pipeline_design_decision": "Rendered 4 synchronized visual panels \u2014 Raw Radiograph, Dual-Energy Z_eff Atomic Map, Structural Residual Saliency Heatmap, and Cyan/Crimson Annotated Component Overlay.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "VERIFICATION_AND_EVAL",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/topological_verifier.py",
+          "symbol_name": "render_visual_explanation",
+          "design_rationale": "Draws golden sub-assembly boxes and crimson implant bboxes.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "WEB_AND_MARIMO_UX",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/server.py",
+          "symbol_name": "_array_to_png_b64",
+          "design_rationale": "Encodes radiograph, Z_eff, heat, and overlay PNGs for the web UI.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "WEB_AND_MARIMO_UX",
+          "file_path": "notebooks/01_counterfeit_phone_xray_workbench.py",
+          "symbol_name": "setup_imports",
+          "design_rationale": "5-tab interactive Marimo UKIC analyst workbench.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run bid:export-pdfs",
+      "measured_metric": "4-panel PNG output embedded in React UI & Capability Profile PDF",
+      "twelve_week_scaleup_note": "Add optional WebGPU 3D volumetric slice viewer (roxel) for DICOS CT stacks in Sprint 3."
+    },
+    {
+      "clause_id": "78b7c162-E6",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Essential Requirement #6",
+      "category": "ESSENTIAL_REQUIREMENT",
+      "verbatim_quote": "You must be able to retrain the solution and add more phone models without major redevelopment.",
+      "pipeline_design_decision": "Decoupled handset geometry into declarative JSON ECAD specs loaded dynamically via `load_phone_template_from_spec()` and HTTP `POST /models/onboard` \u2014 zero Python edits or restarts required.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "load_phone_template_from_spec",
+          "design_rationale": "Validates IP firewall and registers new handset templates at runtime.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "WEB_AND_MARIMO_UX",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/server.py",
+          "symbol_name": "onboard_model",
+          "design_rationale": "Live endpoint onboarding a 15th handset (oneplus_nord_4_odm).",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "INDEXING_COCOINDEX_LANCEDB",
+          "file_path": "cocoindex_flows/hmgcc/flows.py",
+          "symbol_name": "prepare_hmgcc_indexable_records",
+          "design_rationale": "Incremental provenance-hash indexing avoids full corpus rebuilds.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "15th model onboarded & verified in 76.3 ms (zero code changes)",
+      "twelve_week_scaleup_note": "Run live blind 15th-model onboarding demonstration with HMGCC SMEs in Week 11."
+    },
+    {
+      "clause_id": "78b7c162-D1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Desirable Requirement #1",
+      "category": "DESIRABLE_REQUIREMENT",
+      "verbatim_quote": "The prototype should identify 12 different phone models from at least four different manufacturers.",
+      "pipeline_design_decision": "Built-in registry already hits exactly 12 models across 5 manufacturers (exceeding the 4-OEM desirable target) plus a ready-to-load 15th declarative model spec.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "list_phone_templates",
+          "design_rationale": "12 models across Apple, Samsung, Google, Fairphone, Nothing.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "ORCHESTRATION_DAGSTER",
+          "file_path": "orchestration/defs/1_ingestion/dlt_ingestion_assets.py",
+          "symbol_name": "dlt_hardware_forensics_ontology",
+          "design_rationale": "Tracks all 12 topologies in the 5-stage Dagster graph.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "12 models / 5 OEMs (+1 OEM over desirable floor)",
+      "twelve_week_scaleup_note": "Expand to 14 models in Weeks 1-4 and 50+ models in PLAN-01 Phase 2."
+    },
+    {
+      "clause_id": "78b7c162-D2",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Desirable Requirement #2",
+      "category": "DESIRABLE_REQUIREMENT",
+      "verbatim_quote": "The prototype should classify more than 80% of phones correctly on an independent validation dataset.",
+      "pipeline_design_decision": "Built an independent blind cluttered holdout script (`run_holdout_evaluation.py`) with unseen random seeds, conveyor jitter, photon noise, and parcel clutter tiles.",
+      "status": "PARTIAL_POC_SCALES_IN_12W",
+      "design_links": [
+        {
+          "layer": "VERIFICATION_AND_EVAL",
+          "file_path": "scripts/cli/run_holdout_evaluation.py",
+          "symbol_name": "run_holdout_evaluation",
+          "design_rationale": "Asserts >80% make/model accuracy and >=85% recall on blind holdout.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "VERIFICATION_AND_EVAL",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/topological_verifier.py",
+          "symbol_name": "evaluate_cohort_benchmark",
+          "design_rationale": "Computes TP/TN/FP/FN, precision, recall, F1, IoU, and latency.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "100.0% accuracy, Precision=92.3%, Recall=100.0%, F1=0.960",
+      "twelve_week_scaleup_note": "Re-benchmark on truly independent physical scanner radiographs during Weeks 5-8."
+    },
+    {
+      "clause_id": "78b7c162-D3",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Desirable Requirement #3",
+      "category": "DESIRABLE_REQUIREMENT",
+      "verbatim_quote": "The system should explain its classification in pictures, text or both.",
+      "pipeline_design_decision": "Paired the 4-panel visual overlays with plain-English BAML-structured forensic narratives generated locally via Unsloth Gemma 4 (:8888) or deterministic offline fallback.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "AGENTS_AND_OSS_ADAPTERS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/airgap_inference.py",
+          "symbol_name": "AirgappedForensicsInterpreter",
+          "design_rationale": "Produces structured plain-English analyst narrative offline.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "WEB_AND_MARIMO_UX",
+          "file_path": "web/hono-api/src/routes/inspection.ts",
+          "symbol_name": "inspectionRouter",
+          "design_rationale": "Streams AG-UI 1.0 SSE verdict & plain-English explanation.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run core:test",
+      "measured_metric": "Combined 4-panel visual + structured text verified in pytest & React",
+      "twelve_week_scaleup_note": "Enable live local Gemma 4 E4B/26B-A4B multimodal explanations on sponsor GPU box."
+    },
+    {
+      "clause_id": "78b7c162-C1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Hard Constraint (Page 4)",
+      "category": "HARD_CONSTRAINT",
+      "verbatim_quote": "You can develop the algorithm using cloud resources but the sponsors will want it on their own premises without access to the public cloud.",
+      "pipeline_design_decision": "Enforced fail-closed `ClearanceScope` (`INTERNAL`/`RESTRICTED`) blocking external URLs before opening sockets, plus `internal: true` Docker networks across 10 `compose.airgap.yaml` stacks.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "AGENTS_AND_OSS_ADAPTERS",
+          "file_path": "agents/security.py",
+          "symbol_name": "ClearanceScope",
+          "design_rationale": "Defines PUBLIC/INTERNAL/RESTRICTED zero-egress RBAC scopes.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "AGENTS_AND_OSS_ADAPTERS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/airgap_inference.py",
+          "symbol_name": "validate_model_for_clearance",
+          "design_rationale": "Raises ClearanceViolationError for non-loopback endpoints.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "INFRA_BONNEAGAR_AIRGAP",
+          "file_path": "bonneagar/stacks/hmgcc-poc/compose.airgap.yaml",
+          "symbol_name": "internal: true",
+          "design_rationale": "Kernel-isolated zero-egress wired Docker enclave network.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "ORCHESTRATION_DAGSTER",
+          "file_path": "orchestration/defs/5_agent_ops/verification_checks.py",
+          "symbol_name": "check_zero_cloud_egress_airgap",
+          "design_rationale": "Dagster @asset_check enforcing zero cloud egress.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "bash scripts/devops/package-airgap-bundle.sh --dry-run",
+      "measured_metric": "10/10 air-gap stacks verified; 0 cloud egress in INTERNAL/RESTRICTED",
+      "twelve_week_scaleup_note": "Deliver FIPS/encrypted USB offline OCI tarball + weights bundle in Week 12."
+    },
+    {
+      "clause_id": "78b7c162-X1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Not Required #1",
+      "category": "EXPLICIT_EXCLUSION",
+      "verbatim_quote": "An AI model locked to only one X-ray scanner file type.",
+      "pipeline_design_decision": "Deliberately abstracted scanner I/O behind `load_xray_image_bytes()` so internal verification operates on canonical optical-density/Z_eff float arrays regardless of vendor container.",
+      "status": "OUT_OF_SCOPE_INTENTIONALLY_EXCLUDED",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/physics_xray_synth.py",
+          "symbol_name": "SupportedImageFormat",
+          "design_rationale": "Enumerates 6 vendor-neutral formats (DCS, HIF, JPEG, TIFF, BMP, PNG).",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "Zero vendor lock-in across 6 scanner formats",
+      "twelve_week_scaleup_note": "Add vendor-specific header plugins without touching verifier core."
+    },
+    {
+      "clause_id": "78b7c162-X2",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Not Required #2-3",
+      "category": "EXPLICIT_EXCLUSION",
+      "verbatim_quote": "Training data that is hard or slow to build, maintain, and extend; spending the bulk of the 12-week project effort on manual dataset curation.",
+      "pipeline_design_decision": "Replaced manual warehouse labelling with procedural Beer-Lambert synthesis + automated JSON ECAD template loading so curation consumes <15% of sprint effort.",
+      "status": "OUT_OF_SCOPE_INTENTIONALLY_EXCLUDED",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/threat_mutator.py",
+          "symbol_name": "generate_poc_cohort",
+          "design_rationale": "Synthesizes balanced golden + 4-class mutated cohorts in <2 seconds.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run poc:demo",
+      "measured_metric": "60-scan cohort synthesized & verified in ~3.2s",
+      "twelve_week_scaleup_note": "Scale procedural synthesis to 28,000+ scans via GPU SimpleGVXR in Sprint 1."
+    },
+    {
+      "clause_id": "78b7c162-X3",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Not Required #4",
+      "category": "EXPLICIT_EXCLUSION",
+      "verbatim_quote": "Micro-level assessment of individual discrete electronic components such as integrated circuits (ICs), capacitors, and resistors.",
+      "pipeline_design_decision": "Calibrated spatial masks strictly to macro sub-assemblies (>1 mm freight scanner regime: battery, PCB, shield cans, cameras, coils, antennas, covert implants).",
+      "status": "OUT_OF_SCOPE_INTENTIONALLY_EXCLUDED",
+      "design_links": [
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "openspec/specs/xray-hardware-forensics/spec.md",
+          "symbol_name": "xray-hardware-forensics",
+          "design_rationale": "Scopes capability strictly to macro-structural verification.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "openspec validate --all --strict",
+      "measured_metric": "Macro-regime (0.5-2.0 mm pitch); 0 wasted micro-SMD work",
+      "twelve_week_scaleup_note": "Keep discrete IC micro-CT strictly out of 78b7c162 (defer to PLAN-02 lab tier)."
+    },
+    {
+      "clause_id": "78b7c162-COM1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Commercial / IP / Budget",
+      "category": "COMMERCIAL_IP_SECURITY",
+      "verbatim_quote": "Total budget \u00a360,000 (ex VAT) via Cranfield University (12 weeks). Provider retains exclusive project IP; Authority receives non-exclusive royalty-free licence.",
+      "pipeline_design_decision": "Adopted ADR-004 Option C surgical Apache-2.0 deliverable carve-out + 3 x \u00a320,000 Agile sprints tracked programmatically in DLT & solo-applicant pre-bid playbook.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "LICENSE.md",
+          "symbol_name": "Apache-2.0",
+          "design_rationale": "Encodes Crown/Cranfield royalty-free grant & foreground IP retention.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "DATA_INGESTION_DLT",
+          "file_path": "dlt_sources/hmgcc/cocreation_catalog.py",
+          "symbol_name": "HMGCC_TWELVE_WEEK_WORK_PACKAGES",
+          "design_rationale": "Models 6 work packages summing exactly to \u00a360,000 ex-VAT.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "docs/bid/SOLO-APPLICANT-PRE-BID-PLAYBOOK.md",
+          "symbol_name": "Cranfield Onboarding",
+          "design_rationale": "Pre-5-Jan sole-trader clarification & post-shortlist UK Ltd path.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run trl:assess",
+      "measured_metric": "\u00a360,000 ex-VAT firm fixed price across 3 x \u00a320,000 sprints",
+      "twelve_week_scaleup_note": "Complete 1-hr Cranfield onboarding call on 5 Mar 2027 after Stage 2 shortlist."
+    },
+    {
+      "clause_id": "78b7c162-TRL1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "TRL Floor (UKRI/STFC)",
+      "category": "TRL_MATURITY_GATE",
+      "verbatim_quote": "At least Technology Readiness Level (TRL) 5 ('technology basic validation in a relevant environment') after 12 weeks; Stage 2 scores exceeding minimum TRL.",
+      "pipeline_design_decision": "Built conservative TRL 1-9 assessment tooling (`trl_assess.py` + `baml_src/trl_assessment.baml` + Dagster `@asset_check`) tracking Day-0 TRL 4 -> W8 TRL 5 -> W12 TRL 6.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "TYPED_EXTRACTION_BAML",
+          "file_path": "baml_src/trl_assessment.baml",
+          "symbol_name": "TRLAssessment",
+          "design_rationale": "Typed UKRI/STFC TRL pair schema with osint_ceiling_enforced=true.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "ORCHESTRATION_DAGSTER",
+          "file_path": "orchestration/defs/5_agent_ops/verification_checks.py",
+          "symbol_name": "check_trl5_minimum_gate",
+          "design_rationale": "Automated Dagster check guarding the TRL >= 5 floor.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "scripts/cli/trl_assess.py",
+          "symbol_name": "main",
+          "design_rationale": "Static TRL heuristic assessor across all 6 OpenSpec changes.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run trl:assess",
+      "measured_metric": "6 OpenSpec changes assessed; Day-0 PoC = TRL 4, W12 Target = TRL 6",
+      "twelve_week_scaleup_note": "Advance to TRL 7/8 operational tunnel pilot under PLAN-01."
+    },
+    {
+      "clause_id": "78b7c162-RUB1",
+      "source_pdf": "78b7c162_723371b5_1796036144.pdf",
+      "source_section": "Stage 1 & Stage 2 Caps",
+      "category": "RUBRIC_CRITERION",
+      "verbatim_quote": "Stage 1: max 1 page or 1 slide (Desirability only). Stage 2: max 6 pages or 6 slides (Feasibility, Desirability, Viability, Budget). HMGCC stops reading past limit.",
+      "pipeline_design_decision": "Built programmatic PyMuPDF PDF exporter asserting `actual_pages == 1` for Stage 1 A4, Stage 1 16:9 slide, and the excluded Technical Capability Profile.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "scripts/cli/export_stage1_submission_pack.py",
+          "symbol_name": "_render_html_to_single_page_pdf",
+          "design_rationale": "Raises AssertionError if page count exceeds 1.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "docs/bid/STAGE1-JAN14-PITCH.md",
+          "symbol_name": "PHOTON-TOPO",
+          "design_rationale": "Submission-ready <=1 page pitch & 1-slide blueprint.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "COMMERCIAL_AND_GOVERNANCE",
+          "file_path": "docs/bid/STAGE2-12-WEEK-SPECIFICATION.md",
+          "symbol_name": "PART A",
+          "design_rationale": "Strictly 6-page-budgeted Stage 2 proposal + W1-W12 appendix.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run bid:export-pdfs",
+      "measured_metric": "3 PDFs asserted pages == 1 (276 KB, 159 KB, 1.14 MB)",
+      "twelve_week_scaleup_note": "Add similar 6-page cap assertion exporter prior to 4 Feb 2027 Stage 2 submission."
+    },
+    {
+      "clause_id": "2df27754-Q43",
+      "source_pdf": "2df27754_aa669c80_1777361117.pdf",
+      "source_section": "Q43 (Cloud Frontier Ban)",
+      "category": "CROSS_CHALLENGE_QA_INVARIANT",
+      "verbatim_quote": "Online commercial frontier models are strictly NOT permitted at runtime; open-weights local endpoints are permitted.",
+      "pipeline_design_decision": "Pinned Tier-3 local Unsloth Gemma 4 (`:8888/v1`) as the exclusive Zone-B runtime with automatic deterministic fallback when offline.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "TYPED_EXTRACTION_BAML",
+          "file_path": "baml_src/clients.baml",
+          "symbol_name": "Primary",
+          "design_rationale": "Defines 3-tier routing ending on local Unsloth Gemma 4.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "AGENTS_AND_OSS_ADAPTERS",
+          "file_path": "meaisinfhoghlaim/models/model_registry.py",
+          "symbol_name": "MODEL_REGISTRY",
+          "design_rationale": "Central registry marking airgap_permitted local Gemma 4 models.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run core:test",
+      "measured_metric": "Zero runtime cloud frontier calls permitted in INTERNAL/RESTRICTED",
+      "twelve_week_scaleup_note": "Swap seamlessly to HMGCC on-prem >=70B OpenAI-compatible endpoint (Q8/Q49)."
+    },
+    {
+      "clause_id": "2df27754-Q63",
+      "source_pdf": "2df27754_aa669c80_1777361117.pdf",
+      "source_section": "Q63 (ACID Local DB)",
+      "category": "CROSS_CHALLENGE_QA_INVARIANT",
+      "verbatim_quote": "Local storage must use ACID crash-resilient databases surviving unexpected field power cycles.",
+      "pipeline_design_decision": "Replaced volatile RAM stubs with persisted ACID DuckDB (`hmgcc.duckdb`) + versioned LanceDB multimodal tables under `stedding/hmgcc_lakehouse/`.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "DATA_INGESTION_DLT",
+          "file_path": "scripts/cli/hydrate_lakehouse.py",
+          "symbol_name": "_hydrate_duckdb_with_dlt",
+          "design_rationale": "Runs real dlt.pipeline into persisted DuckDB file.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "INDEXING_COCOINDEX_LANCEDB",
+          "file_path": "scripts/cli/hydrate_lakehouse.py",
+          "symbol_name": "_hydrate_lancedb",
+          "design_rationale": "Persists multimodal X-ray signatures and BM25 FTS chunks.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run data:hydrate",
+      "measured_metric": "14 persisted DuckDB tables (166 rows) + 2 LanceDB tables",
+      "twelve_week_scaleup_note": "Back with Garage S3 + Lakekeeper Iceberg in Mode A multi-site deployments."
+    },
+    {
+      "clause_id": "2df27754-Q65",
+      "source_pdf": "2df27754_aa669c80_1777361117.pdf",
+      "source_section": "Q65 / Q107 (Spatial Graphs)",
+      "category": "CROSS_CHALLENGE_QA_INVARIANT",
+      "verbatim_quote": "Spatial understanding of connected components in schematics and teardown photos is a strong differentiator beyond vanilla RAG.",
+      "pipeline_design_decision": "Represented every handset PCB as an explicit component adjacency graph exported directly as GCHQ Gaffer `Entity`/`Edge` elements with graph edit distance.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "AGENTS_AND_OSS_ADAPTERS",
+          "file_path": "agents/tools/hmgcc_integrations.py",
+          "symbol_name": "build_gaffer_pcb_topology_graph",
+          "design_rationale": "Emits Gaffer Entity/Edge JSON elements and implant tap edges.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "WEB_AND_MARIMO_UX",
+          "file_path": "web/apps/hmgcc-console/src/views/GafferTopologyView.tsx",
+          "symbol_name": "GafferTopologyView",
+          "design_rationale": "Visualizes PCB topology graphs inside the UKIC console.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run poc:demo",
+      "measured_metric": "40 validated Gaffer Entity/Edge elements per inspection",
+      "twelve_week_scaleup_note": "Extend to multi-hop ODM supply-chain lot contagion graphs under PLAN-02."
+    },
+    {
+      "clause_id": "2df27754-Q83",
+      "source_pdf": "2df27754_aa669c80_1777361117.pdf",
+      "source_section": "Q83 (Abstention Policy)",
+      "category": "CROSS_CHALLENGE_QA_INVARIANT",
+      "verbatim_quote": "A tool that says 'Not enough information' is more valuable than a tool that gives a confident wrong answer.",
+      "pipeline_design_decision": "Added explicit `OCCLUDED_DEFER_MANUAL_SCAN` disposition triggered when make/model confidence < 0.38 or high-Z pixel saturation > 48%.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "VERIFICATION_AND_EVAL",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/models.py",
+          "symbol_name": "OCCLUDED_DEFER_MANUAL_SCAN",
+          "design_rationale": "Explicit deferral disposition in typed enum.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "VERIFICATION_AND_EVAL",
+          "file_path": "meaisinfhoghlaim/hmgcc_poc/topological_verifier.py",
+          "symbol_name": "verify_uploaded_bytes",
+          "design_rationale": "Triggers Q83 abstention on opaque/occluded scans.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run eval:holdout",
+      "measured_metric": "occlusion_abstention_q83_passed = True",
+      "twelve_week_scaleup_note": "Calibrate occlusion deferral threshold against real metallic parcel clutter."
+    },
+    {
+      "clause_id": "2df27754-Q72",
+      "source_pdf": "2df27754_aa669c80_1777361117.pdf",
+      "source_section": "Q72 / Q100 (Self-Contained Host)",
+      "category": "CROSS_CHALLENGE_QA_INVARIANT",
+      "verbatim_quote": "Must be 100% self-contained from first boot on Ubuntu or Windows 11 (4-8 GB VRAM) or vSphere \u2014 zero internet download step.",
+      "pipeline_design_decision": "Built offline air-gap bundle packager (`package-airgap-bundle.sh`) covering 10 `compose.airgap.yaml` stacks targeting Linux/Windows/vSphere hosts.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "INFRA_BONNEAGAR_AIRGAP",
+          "file_path": "scripts/devops/package-airgap-bundle.sh",
+          "symbol_name": "AIRGAP_STACKS",
+          "design_rationale": "Packages offline OCI images, weights, and manifests safely outside Git.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "AGENTS_AND_OSS_ADAPTERS",
+          "file_path": "agents/tools/hmgcc_integrations.py",
+          "symbol_name": "evaluate_device_security_compliance",
+          "design_rationale": "Checks 8 NCSC Device Security air-gap & wired-only controls.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "bash scripts/devops/package-airgap-bundle.sh --dry-run",
+      "measured_metric": "8/8 NCSC controls compliant (1.0); 10/10 air-gap stacks validated",
+      "twelve_week_scaleup_note": "Test cold-boot offline install on clean Ubuntu 24.04 & Win11 8GB VRAM boxes."
+    },
+    {
+      "clause_id": "a176bba9-E1",
+      "source_pdf": "a176bba9_de078709_1777299087.pdf",
+      "source_section": "Adjacent Wargaming Challenge",
+      "category": "CROSS_CHALLENGE_QA_INVARIANT",
+      "verbatim_quote": "Wired-only continuous capture for >=18 simultaneous speakers / 60 players, military acronym normalisation, PII redaction, and OpenDocument Text (.odt) export.",
+      "pipeline_design_decision": "Included standalone `meaisinfhoghlaim/wargaming_audio/` module validating wired-only topology (blocking Bluetooth/Wi-Fi), 60-player roster, and valid `.odt` ZIP/XML export.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "design_links": [
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/wargaming_audio/diarizer.py",
+          "symbol_name": "validate_wired_audio_topology",
+          "design_rationale": "Rejects Bluetooth/Wi-Fi/DECT fail-closed.",
+          "verified_on_disk": true
+        },
+        {
+          "layer": "PHYSICS_AND_CODECS",
+          "file_path": "meaisinfhoghlaim/wargaming_audio/odt_exporter.py",
+          "symbol_name": "export_session_to_odt",
+          "design_rationale": "Generates OASIS ODF 1.3 .odt transcript packages.",
+          "verified_on_disk": true
+        }
+      ],
+      "evidence_command": "mise run ml",
+      "measured_metric": "20 active speakers / 60-player roster .odt XML verified",
+      "twelve_week_scaleup_note": "Deferred out of 78b7c162 critical path; expanded independently under PLAN-03."
+    }
+  ]
+}
